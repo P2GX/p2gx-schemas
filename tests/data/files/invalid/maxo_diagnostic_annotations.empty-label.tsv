@@ -1,0 +1,5 @@
+#description: MAxO/HPO curation file: diagnostic observability of HPO terms
+#version: 2025-05-31
+hpo_id	hpo_label	predicate_id	maxo_id	maxo_label	creator_id
+HP:0000002	Abnormality of body height	is_observable_through	MAXO:0000487	clinical assessment	ORCID:0000-0002-0736-9199
+HP:0000002		is_prenatally_observable_through	MAXO:0000520	fetal ultrasonography	ORCID:0000-0003-1502-5000

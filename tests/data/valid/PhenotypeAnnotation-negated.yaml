@@ -1,0 +1,11 @@
+---
+database_id: ORPHA:199310
+disease_name: Tetragametic chimerism syndrome
+qualifier: NOT
+hpo_id: HP:0001263
+reference:
+- ORPHA:199310
+evidence: TAS
+aspect: P
+biocuration:
+- ORPHA:orphadata[2026-12-09]

@@ -1,0 +1,7 @@
+---
+hpo_id: HP:0000002
+hpo_label: Abnormality of body height
+predicate_id: is_observable_through
+maxo_id: MAXO:0000487
+maxo_label: clinical assessment
+creator_id: ORCID:0000-0002-0736-9199

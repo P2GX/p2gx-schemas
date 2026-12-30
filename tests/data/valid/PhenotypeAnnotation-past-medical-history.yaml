@@ -1,0 +1,12 @@
+---
+database_id: OMIM:616503
+disease_name: Lethal congenital contracture syndrome 9
+hpo_id: HP:0100602
+reference:
+- PMID:26004201
+evidence: PCS
+frequency: 1/4
+aspect: H
+biocuration:
+- HPO:skoehler[2019-09-07]
+- HPO:probinson[2023-04-20]

@@ -1,0 +1,11 @@
+---
+database_id: OMIM:274000
+disease_name: Thrombocytopenia-absent radius syndrome
+hpo_id: HP:0000891
+reference:
+- http://www.ncbi.nlm.nih.gov/bookshelf/br.fcgi?book=gene&part=tar
+evidence: TAS
+frequency: HP:0040283
+aspect: P
+biocuration:
+- HPO:iea[2010-10-01]

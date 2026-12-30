@@ -1,0 +1,11 @@
+---
+disease_id: MONDO:0007542
+disease_name: Camurati-Engelmann disease
+source_id: PMID:15660289
+maxo_id: MAXO:0000954
+maxo_name: bisphosphonate agent therapy
+hpo_id: HP:0002653
+relation: lack of observed response
+evidence: PCS
+author: ORCID:0000-0002-0736-9199
+created: '2024-07-16'

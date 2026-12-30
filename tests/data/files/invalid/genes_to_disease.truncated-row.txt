@@ -1,0 +1,5 @@
+ncbi_gene_id	gene_symbol	association_type	disease_id	source
+NCBIGene:64170	CARD9	MENDELIAN	OMIM:212050	ftp://ftp.ncbi.nlm.nih.gov/gene/DATA/mim2gene_medgen
+NCBIGene:6505	SLC1A1	POLYGENIC	OMIM:615232	ftp://ftp.ncbi.nlm.nih.gov/gene/DATA/mim2gene_medgen
+NCBIGene:105259599	-	MENDELIAN	OMIM:180860	ftp://ftp.ncbi.nlm.nih.gov/gene/DATA/mim2gene_medgen
+NCBIGene:3265	HRAS	UNKNOWN

@@ -1,0 +1,169 @@
+---
+id: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype
+name: hpoa_phenotype
+title: HPOA phenotype annotations (phenotype.hpoa)
+description: >-
+  The disease to phenotype annotations of the HPO project, released as
+  phenotype.hpoa. One row of the file is one PhenotypeAnnotation, the "#key:
+  value" lines at the top are one PhenotypeFileHeader. Attributes are in column
+  order. Empty cells are absent values.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  p2gx: https://w3id.org/P2GX/p2gx-schemas/
+  HP: http://purl.obolibrary.org/obo/HP_
+default_prefix: p2gx
+default_range: string
+imports:
+  - p2gx_core
+
+see_also:
+  - https://obophenotype.github.io/human-phenotype-ontology/annotations/phenotype_hpoa/
+annotations:
+  list_wrapper: none
+  list_delimiter: ";"
+
+classes:
+  PhenotypeAnnotation:
+    description: >-
+      A phenotypic feature, mode of inheritance or course that is present, or
+      explicitly absent, in persons with a disease.
+    attributes:
+      database_id:
+        description: Disease the annotation is about.
+        range: RareDiseaseId
+        required: true
+      disease_name:
+        description: Name of the disease in its source database.
+        range: Label
+        required: true
+      qualifier:
+        description: >-
+          NOT if the disease is not characterised by the HPO term. The HPO
+          documentation plans to replace it by precise frequencies (e.g. 0/19).
+        range: QualifierEnum
+      hpo_id:
+        description: HPO term the disease is annotated with.
+        range: HpoId
+        required: true
+      reference:
+        description: Sources of the annotation, separated by semicolons.
+        range: AnnotationReference
+        required: true
+        multivalued: true
+      evidence:
+        description: Kind of evidence for the annotation.
+        range: HpoaEvidenceEnum
+        required: true
+      onset:
+        description: Onset of the feature, a term below Onset (HP:0003674).
+        range: HpoId
+      frequency:
+        description: How often the feature occurs in persons with the disease.
+        range: PhenotypeFrequency
+      sex:
+        description: Sex the annotation is limited to.
+        range: AnnotationSexEnum
+      modifier:
+        description: >-
+          Terms below Clinical modifier (HP:0012823), separated by semicolons.
+        range: HpoId
+        multivalued: true
+      aspect:
+        description: Branch of HPO that hpo_id is in.
+        range: AspectEnum
+        required: true
+      biocuration:
+        description: >-
+          Who made and revised the annotation, and when. The first entry is the
+          creation, later entries are separated by semicolons.
+        range: BiocurationEntry
+        required: true
+        multivalued: true
+
+  PhenotypeFileHeader:
+    description: >-
+      The "#key: value" lines at the top of phenotype.hpoa. A hyphen in a key is
+      an underscore here (hpo-version is hpo_version).
+    attributes:
+      description:
+        description: What the file contains, with the number of diseases per source.
+        range: Label
+        required: true
+      version:
+        description: Release date of the file.
+        range: IsoDate
+        required: true
+      tracker:
+        description: Issue tracker for the annotations.
+        required: true
+        pattern: "^https?://\\S+$"
+      hpo_version:
+        description: Versioned PURL of the HPO release the file was built with.
+        required: true
+        pattern: "^http://purl\\.obolibrary\\.org/obo/hp/releases/\\d{4}-\\d{2}-\\d{2}/hp\\.(json|owl|obo)$"
+
+types:
+  AnnotationReference:
+    typeof: string
+    description: >-
+      PubMed, OMIM, Orphanet or DECIPHER identifier, ISBN or web address.
+    pattern: "^(PMID:\\d+|OMIM:\\d{6}|ORPHA:\\d+|DECIPHER:\\d+|ISBN(-1[03])?:[\\d-]+X?|https?://\\S+)$"
+  PhenotypeFrequency:
+    typeof: string
+    description: >-
+      A term below Frequency (HP:0040279), a count of affected persons in a
+      cohort (7/13) or a percentage (17%). The HPO documentation plans to
+      disallow percentages.
+    pattern: "^(HP:004028[0-5]|\\d+/[1-9]\\d*|\\d+(\\.\\d+)?%)$"
+  BiocurationEntry:
+    typeof: string
+    description: >-
+      Curator and date, e.g. HPO:probinson[2021-06-21] or
+      ORCID:0000-0002-0736-9199[2026-01-13].
+    pattern: "^(ORCID:\\d{4}-\\d{4}-\\d{4}-\\d{3}[\\dX]|(HPO|HP|ORPHA|ZFIN|PATOC):[A-Za-z]+)\\[\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])\\]$"
+
+enums:
+  QualifierEnum:
+    description: Negation of an annotation.
+    permissible_values:
+      NOT:
+        description: The disease is not characterised by the HPO term.
+  HpoaEvidenceEnum:
+    description: Evidence codes used by the HPO project.
+    permissible_values:
+      IEA:
+        description: >-
+          Inferred from electronic annotation, by parsing the clinical features
+          sections of OMIM.
+      PCS:
+        description: Published clinical study, normally with a PubMed identifier.
+      TAS:
+        description: >-
+          Traceable author statement, e.g. a review or a disease entry in OMIM or
+          Orphanet that points to the original publication.
+  AnnotationSexEnum:
+    description: Sexes an annotation can be limited to.
+    permissible_values:
+      MALE:
+        description: The annotation is limited to males.
+      FEMALE:
+        description: The annotation is limited to females.
+  AspectEnum:
+    description: The HPO branch an annotation term is in.
+    permissible_values:
+      P:
+        description: Phenotypic abnormality.
+        meaning: HP:0000118
+      I:
+        description: Mode of inheritance.
+        meaning: HP:0000005
+      C:
+        description: Clinical course.
+        meaning: HP:0031797
+      M:
+        description: Clinical modifier.
+        meaning: HP:0012823
+      H:
+        description: Past medical history.
+        meaning: HP:0032443

@@ -1,0 +1,6 @@
+---
+ncbi_gene_id: NCBIGene:6505
+gene_symbol: SLC1A1
+association_type: POLYGENIC
+disease_id: OMIM:615232
+source: ftp://ftp.ncbi.nlm.nih.gov/gene/DATA/mim2gene_medgen

@@ -1,0 +1,11 @@
+---
+database_id: OMIM:619340
+disease_name: Developmental and epileptic encephalopathy 96
+hpo_id: HP:0011097
+reference:
+- PMID:31675180
+evidence: ICE
+frequency: 1/2
+aspect: P
+biocuration:
+- HPO:probinson[2021-06-21]

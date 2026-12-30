@@ -1,0 +1,12 @@
+---
+database_id: OMIM:612567
+disease_name: Inflammatory bowel disease 25, early onset, autosomal recessive
+hpo_id: HP:0003593
+reference:
+- PMID:21519361
+- PMID:19890111
+evidence: PCS
+frequency: 3/3
+aspect: C
+biocuration:
+- HPO:probinson[2022-02-27]

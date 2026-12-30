@@ -1,0 +1,71 @@
+---
+id: https://w3id.org/P2GX/p2gx-schemas/maxoa_diagnostic
+name: maxoa_diagnostic
+title: MAxOA diagnostic annotations (maxo_diagnostic_annotations.tsv)
+description: >-
+  Medical actions through which phenotypic features can be observed, kept as
+  maxo_diagnostic_annotations.tsv. One row is one DiagnosticAnnotation, the
+  "#key: value" lines at the top are one DiagnosticFileHeader.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  p2gx: https://w3id.org/P2GX/p2gx-schemas/
+default_prefix: p2gx
+default_range: string
+imports:
+  - p2gx_core
+
+see_also:
+  - https://github.com/monarch-initiative/maxo-annotations
+
+classes:
+  DiagnosticAnnotation:
+    description: A medical action through which a phenotypic feature can be observed.
+    attributes:
+      hpo_id:
+        description: HPO term for the phenotypic feature.
+        range: HpoId
+        required: true
+      hpo_label:
+        description: Label of the HPO term.
+        range: Label
+        required: true
+      predicate_id:
+        description: How the feature is observable through the medical action.
+        range: DiagnosticPredicateEnum
+        required: true
+      maxo_id:
+        description: MAxO term for the medical action.
+        range: MaxoId
+        required: true
+      maxo_label:
+        description: Label of the MAxO term.
+        range: Label
+        required: true
+      creator_id:
+        description: ORCID of the curator.
+        range: OrcidCurie
+        required: true
+
+  DiagnosticFileHeader:
+    description: >-
+      The "#key: value" lines at the top of the file.
+    attributes:
+      description:
+        description: What the file contains.
+        range: Label
+        required: true
+      version:
+        description: Date of the file.
+        range: IsoDate
+        required: true
+
+enums:
+  DiagnosticPredicateEnum:
+    description: Ways a feature can be observed through a medical action.
+    permissible_values:
+      is_observable_through:
+        description: The feature can be observed through the medical action.
+      is_prenatally_observable_through:
+        description: >-
+          The feature can be observed through the medical action before birth.

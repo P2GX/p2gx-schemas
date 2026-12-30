@@ -1,0 +1,23 @@
+---
+id: https://w3id.org/P2GX/p2gx-schemas/p2gx_schemas
+name: p2gx_schemas
+title: P2GX schemas
+description: >-
+  All P2GX data asset schemas in one place, for documentation and code
+  generation. Each file type has its own schema file; add new ones to the
+  imports below.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  p2gx: https://w3id.org/P2GX/p2gx-schemas/
+  # The Python generator needs the prefixes of imported schemas here as well.
+  HP: http://purl.obolibrary.org/obo/HP_
+default_prefix: p2gx
+default_range: string
+imports:
+  - hpoa_phenotype
+  - hpoa_genes_to_phenotype
+  - hpoa_phenotype_to_genes
+  - hpoa_genes_to_disease
+  - maxoa_treatment
+  - maxoa_diagnostic

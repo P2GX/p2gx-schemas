@@ -1,0 +1,10 @@
+---
+database_id: OMIM:186200
+disease_name: Syndactyly, type IV
+hpo_id: HP:0005917
+reference:
+- OMIM:18417549
+evidence: PCS
+aspect: P
+biocuration:
+- HPO:iea[2009-02-17]

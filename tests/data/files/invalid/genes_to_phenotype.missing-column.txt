@@ -1,0 +1,6 @@
+ncbi_gene_id	gene_symbol	hpo_id	hpo_name	disease_id
+10	NAT2	HP:0000007	Autosomal recessive inheritance	OMIM:243400
+16	AARS1	HP:0002460	Distal muscle weakness	OMIM:613287
+16	AARS1	HP:0008619	Bilateral sensorineural hearing impairment	ORPHA:33364
+324	APC	HP:0004783	Duodenal polyposis	OMIM:175100
+105259599	-	HP:0001159	Syndactyly	OMIM:180860

@@ -1,0 +1,6 @@
+---
+extends: recommended
+rules:
+  # Permissible values are spelled as in the released files (NOT, PCS, MENDELIAN).
+  standard_naming:
+    level: disabled

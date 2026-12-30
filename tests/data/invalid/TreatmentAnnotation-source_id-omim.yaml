@@ -1,0 +1,12 @@
+---
+disease_id: MONDO:0021056
+disease_name: Adenomatous Polyposis Coli
+source_id: OMIM:175100
+maxo_id: MAXO:0000221
+maxo_name: nonsteroidal anti-inflammatory agent therapy
+hpo_id: HP:0005227
+relation: treats
+evidence: TAS
+author: ORCID:0000-0001-7941-2961
+last_updated: '2023-02-04'
+created: '2022-03-01'

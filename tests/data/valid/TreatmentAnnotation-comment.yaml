@@ -1,0 +1,13 @@
+---
+disease_id: MONDO:0013895
+disease_name: Adams-oliver Syndrome 3
+source_id: PMID:27077170
+maxo_id: MAXO:0000946
+maxo_name: neurosurgical procedure
+hpo_id: HP:0001057
+relation: treats
+evidence: TAS
+comment: reconstruction by a neurosurgeon
+author: ORCID:0000-0001-5208-3432
+last_updated: '2023-02-12'
+created: '2022-06-30'

@@ -1,0 +1,11 @@
+---
+database_id: OMIM:606071
+disease_name: Hereditary motor and sensory neuropathy, type IIC
+hpo_id: HP:0000006
+reference:
+- PMID:20037588P
+evidence: PCS
+aspect: I
+biocuration:
+- HPO:iea[2009-02-17]
+- HPO:probinson[2022-11-08]

@@ -1,0 +1,15 @@
+---
+disease_id: MONDO:0100079
+disease_name: Epileptic Encephalopathy, Early Infantile, 6 (dravet Syndrome)
+source_id: PMID:9596203
+maxo_id: MAXO:0000208
+maxo_name: sodium channel inhibitor therapy
+hpo_id: HP:0032794
+relation: contraindicated
+evidence: TAS
+extension_id: CHEBI:6367
+extension_name: lamotrigine
+comment: Seizures can worsen on withdrawing lamotrigine.
+author: ORCID:0000-0002-1735-8178
+last_updated: '2023-07-12'
+created: '2023-07-12'

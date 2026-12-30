@@ -1,0 +1,11 @@
+---
+database_id: OMIM:174900
+disease_name: Juvenile polyposis syndrome
+hpo_id: HP:0002014
+reference:
+- ISBN-10:0-19-262896-8
+evidence: PCS
+frequency: HP:0040282
+aspect: P
+biocuration:
+- HPO:iea[2009-02-17]

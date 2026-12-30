@@ -1,0 +1,44 @@
+---
+id: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype_to_genes
+name: hpoa_phenotype_to_genes
+title: HPOA phenotype to genes (phenotype_to_genes.txt)
+description: >-
+  Links from HPO terms to the genes associated with them, released as
+  phenotype_to_genes.txt. Unlike genes_to_phenotype.txt it includes the ancestors
+  of the annotated HPO terms. One row is one PhenotypeToGeneAssociation.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  p2gx: https://w3id.org/P2GX/p2gx-schemas/
+default_prefix: p2gx
+default_range: string
+imports:
+  - p2gx_core
+
+see_also:
+  - https://obophenotype.github.io/human-phenotype-ontology/annotations/phenotype_to_genes/
+
+classes:
+  PhenotypeToGeneAssociation:
+    description: An HPO term, a gene, and the disease that links them.
+    attributes:
+      hpo_id:
+        description: HPO term the disease is annotated with, or an ancestor of it.
+        range: HpoId
+        required: true
+      hpo_name:
+        description: Label of the HPO term.
+        range: Label
+        required: true
+      ncbi_gene_id:
+        description: NCBI Gene identifier, without a prefix.
+        range: NcbiGeneNumber
+        required: true
+      gene_symbol:
+        description: Symbol of the gene.
+        range: GeneSymbol
+        required: true
+      disease_id:
+        description: Disease that links the HPO term and the gene.
+        range: RareDiseaseId
+        required: true

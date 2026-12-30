@@ -1,0 +1,12 @@
+---
+disease_id: MONDO:0021056
+disease_name: Adenomatous Polyposis Coli
+source_id: https://www.ncbi.nlm.nih.gov/books/NBK1345/
+maxo_id: MAXO:0001110
+maxo_name: tumorectomy
+hpo_id: HP:0100245
+relation: treats
+evidence: TAS
+author: ORCID:0000-0001-7941-2961
+last_updated: '2023-04-06'
+created: '2022-01-25'

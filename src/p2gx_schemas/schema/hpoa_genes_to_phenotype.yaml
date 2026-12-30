@@ -1,0 +1,58 @@
+---
+id: https://w3id.org/P2GX/p2gx-schemas/hpoa_genes_to_phenotype
+name: hpoa_genes_to_phenotype
+title: HPOA genes to phenotype (genes_to_phenotype.txt)
+description: >-
+  Links from genes to the HPO terms of the diseases they are associated with,
+  released as genes_to_phenotype.txt. Only the most specific HPO terms are
+  listed, not their ancestors. One row is one GeneToPhenotypeAssociation.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  p2gx: https://w3id.org/P2GX/p2gx-schemas/
+default_prefix: p2gx
+default_range: string
+imports:
+  - p2gx_core
+
+see_also:
+  - https://obophenotype.github.io/human-phenotype-ontology/annotations/genes_to_phenotype/
+
+classes:
+  GeneToPhenotypeAssociation:
+    description: A gene, an HPO term, and the disease that links them.
+    attributes:
+      ncbi_gene_id:
+        description: NCBI Gene identifier, without a prefix.
+        range: NcbiGeneNumber
+        required: true
+      gene_symbol:
+        description: Symbol of the gene.
+        range: GeneSymbol
+        required: true
+      hpo_id:
+        description: HPO term the disease is annotated with.
+        range: HpoId
+        required: true
+      hpo_name:
+        description: Label of the HPO term.
+        range: Label
+        required: true
+      frequency:
+        description: >-
+          How often the feature occurs in persons with the disease, or "-" if it
+          is not known.
+        range: GeneToPhenotypeFrequency
+        required: true
+      disease_id:
+        description: Disease that links the gene and the HPO term.
+        range: RareDiseaseId
+        required: true
+
+types:
+  GeneToPhenotypeFrequency:
+    typeof: string
+    description: >-
+      A term below Frequency (HP:0040279), a count (15/15), a percentage (17%),
+      or "-" if the frequency is not known.
+    pattern: "^(-|HP:004028[0-5]|\\d+/[1-9]\\d*|\\d+(\\.\\d+)?%)$"

@@ -1,0 +1,11 @@
+---
+database_id: OMIM:610370
+disease_name: Diarrhea 4, malabsorptive, congenital
+hpo_id: HP:0001396
+reference:
+- PMID:16855267
+evidence: PCS
+frequency: 0/1
+aspect: P
+biocuration:
+- ORCID:0000-0002-0736-9199[2026-01-13]

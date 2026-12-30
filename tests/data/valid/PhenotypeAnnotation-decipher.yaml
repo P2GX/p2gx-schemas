@@ -1,0 +1,10 @@
+---
+database_id: DECIPHER:16
+disease_name: 22q11 deletion syndrome (Velocardiofacial / DiGeorge syndrome)
+hpo_id: HP:0005403
+reference:
+- DECIPHER:16
+evidence: IEA
+aspect: P
+biocuration:
+- HPO:skoehler[2013-05-29]

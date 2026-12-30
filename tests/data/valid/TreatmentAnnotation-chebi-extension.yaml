@@ -1,0 +1,14 @@
+---
+disease_id: MONDO:0009419
+disease_name: Woodhouse-sakati Syndrome
+source_id: PMID:27489925
+maxo_id: MAXO:0000058
+maxo_name: pharmacotherapy
+hpo_id: HP:0001332
+relation: treats
+evidence: TAS
+extension_id: CHEBI:48873
+extension_name: cholinergic antagonist
+author: ORCID:0000-0002-4142-7153
+last_updated: '2023-03-04'
+created: '2022-07-29'

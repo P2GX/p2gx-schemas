@@ -1,0 +1,7 @@
+---
+hpo_id: HP:0000002
+hpo_label: Abnormality of body height
+predicate_id: is_prenatally_observable_through
+maxo_id: MAXO:0000520
+maxo_label: fetal ultrasonography
+creator_id: ORCID:0000-0003-1502-5000

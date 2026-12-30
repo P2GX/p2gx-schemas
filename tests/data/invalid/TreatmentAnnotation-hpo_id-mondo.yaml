@@ -1,0 +1,12 @@
+---
+disease_id: MONDO:0010200
+disease_name: Wilson Disease
+source_id: PMID:20301685
+maxo_id: MAXO:0001224
+maxo_name: copper chelator agent therapy
+hpo_id: MONDO:0010200
+relation: treats
+evidence: TAS
+author: ORCID:0000-0002-4142-7153
+last_updated: '2022-06-28'
+created: '2022-06-06'

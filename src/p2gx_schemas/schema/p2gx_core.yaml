@@ -1,0 +1,61 @@
+---
+id: https://w3id.org/P2GX/p2gx-schemas/p2gx_core
+name: p2gx_core
+title: P2GX core types
+description: >-
+  Identifier and value types shared by the P2GX data asset schemas. They check
+  the form of a value only, not whether an identifier exists.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  p2gx: https://w3id.org/P2GX/p2gx-schemas/
+default_prefix: p2gx
+default_range: string
+imports:
+  - linkml:types
+
+types:
+  Label:
+    typeof: string
+    description: A name or label with at least one visible character.
+    pattern: "\\S"
+  HpoId:
+    typeof: string
+    description: Identifier of an HPO term.
+    pattern: "^HP:\\d{7}$"
+  MaxoId:
+    typeof: string
+    description: Identifier of a MAxO term.
+    pattern: "^MAXO:\\d{7}$"
+  MondoId:
+    typeof: string
+    description: Identifier of a Mondo disease.
+    pattern: "^MONDO:\\d{7}$"
+  ChebiId:
+    typeof: string
+    description: Identifier of a ChEBI chemical entity.
+    pattern: "^CHEBI:\\d+$"
+  RareDiseaseId:
+    typeof: string
+    description: Identifier of a disease in OMIM, Orphanet or DECIPHER.
+    pattern: "^(OMIM:\\d{6}|ORPHA:\\d+|DECIPHER:\\d+)$"
+  NcbiGeneNumber:
+    typeof: string
+    description: NCBI Gene identifier without a prefix, e.g. 16.
+    pattern: "^\\d+$"
+  NcbiGeneCurie:
+    typeof: string
+    description: NCBI Gene identifier with a prefix, e.g. NCBIGene:16.
+    pattern: "^NCBIGene:\\d+$"
+  GeneSymbol:
+    typeof: string
+    description: Gene symbol, or "-" if NCBI Gene has none.
+    pattern: "^\\S+$"
+  OrcidCurie:
+    typeof: string
+    description: ORCID of a person, with the ORCID prefix.
+    pattern: "^ORCID:\\d{4}-\\d{4}-\\d{4}-\\d{3}[\\dX]$"
+  IsoDate:
+    typeof: string
+    description: Date in the form YYYY-MM-DD.
+    pattern: "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"

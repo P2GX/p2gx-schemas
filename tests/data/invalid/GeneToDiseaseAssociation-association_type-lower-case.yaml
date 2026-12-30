@@ -1,0 +1,6 @@
+---
+ncbi_gene_id: NCBIGene:64170
+gene_symbol: CARD9
+association_type: mendelian
+disease_id: OMIM:212050
+source: ftp://ftp.ncbi.nlm.nih.gov/gene/DATA/mim2gene_medgen

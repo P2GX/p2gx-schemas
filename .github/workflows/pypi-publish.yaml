@@ -1,0 +1,80 @@
+---
+name: Publish Python Package
+
+# Publishes to PyPI when a GitHub release with a tag like v1.2.3 is published.
+# The package version is taken from the tag. Draft releases do nothing.
+#
+# Needs a trusted publisher on PyPI (owner P2GX, repository p2gx-schemas,
+# workflow pypi-publish.yaml, environment pypi-release):
+# https://docs.pypi.org/trusted-publishers/
+
+on:  # yamllint disable-line rule:truthy
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  build:
+    name: Test and build the package
+    runs-on: ubuntu-latest
+    steps:
+      # https://github.com/actions/checkout
+      - name: Check out repository
+        uses: actions/checkout@v6.0.2
+        with:
+          fetch-depth: 0  # the version is read from the tag
+          persist-credentials: false
+
+      # https://github.com/astral-sh/setup-uv
+      - name: Install uv
+        uses: astral-sh/setup-uv@v8.1.0
+        with:
+          python-version: "3.13"
+          enable-cache: false
+
+      # Build first: the tests regenerate files, which would change the version.
+      - name: Build source and wheel archives
+        run: uv build
+
+      - name: Check that the package version is the release tag
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: test -f "dist/p2gx_schemas-${TAG#v}-py3-none-any.whl" || { ls dist; exit 1; }
+
+      - name: Install just
+        run: uv tool install rust-just
+
+      - name: Install project
+        run: uv sync --group dev
+
+      - name: Run test suite
+        run: just test
+
+      # https://github.com/actions/upload-artifact
+      - name: Store built distribution
+        uses: actions/upload-artifact@v5.0.0
+        with:
+          name: distribution-files
+          path: dist/
+
+  pypi-publish:
+    name: Publish the package to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi-release
+      url: https://pypi.org/p/p2gx-schemas
+    permissions:
+      id-token: write  # this permission is mandatory for trusted publishing
+    steps:
+      # https://github.com/actions/download-artifact
+      - name: Download built distribution
+        uses: actions/download-artifact@v6.0.0
+        with:
+          name: distribution-files
+          path: dist
+
+      # https://github.com/pypa/gh-action-pypi-publish
+      - name: Publish package to PyPI
+        uses: pypa/gh-action-pypi-publish@v1.13.0

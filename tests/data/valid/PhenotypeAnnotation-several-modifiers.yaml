@@ -1,0 +1,15 @@
+---
+database_id: OMIM:308050
+disease_name: Congenital hemidysplasia with ichthyosiform erythroderma and limb defects
+hpo_id: HP:0008839
+reference:
+- OMIM:308050
+evidence: PCS
+frequency: 12/20
+modifier:
+- HP:0012833
+- HP:0012833
+aspect: P
+biocuration:
+- HPO:iea[2009-10-26]
+- HPO:probinson[2009-10-26]

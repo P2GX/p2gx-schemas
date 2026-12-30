@@ -1,0 +1,12 @@
+---
+disease_id: MONDO:0011831
+disease_name: Arrhythmogenic Right Ventricular Dysplasia, Familial, 8
+source_id: PMID:31078652
+maxo_id: MAXO:0000802
+maxo_name: avoid excessive exercise
+hpo_id: HP:0001645
+relation: prevents
+evidence: TAS
+author: morgan.similuk@nih.gov
+last_updated: '2023-04-16'
+created: '2023-04-12'

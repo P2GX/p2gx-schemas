@@ -1,0 +1,10 @@
+---
+database_id: OMIM:613679
+disease_name: Congenital prothrombin deficiency
+hpo_id: HP:0003828
+reference:
+- OMIM:613679
+evidence: TAS
+aspect: M
+biocuration:
+- HPO:skoehler[2012-10-17]

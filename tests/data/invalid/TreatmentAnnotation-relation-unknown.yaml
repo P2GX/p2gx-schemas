@@ -1,0 +1,11 @@
+---
+disease_id: MONDO:0007041
+disease_name: Apert syndrome
+source_id: PMID:28820838
+maxo_id: MAXO:0001292
+maxo_name: surgical plastic reconstruction of face
+hpo_id: HP:0001363
+relation: unknown
+evidence: PCS
+author: ORCID:0000-0002-0736-9199
+created: '2024-08-02'

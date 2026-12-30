@@ -1,0 +1,116 @@
+---
+id: https://w3id.org/P2GX/p2gx-schemas/maxoa_treatment
+name: maxoa_treatment
+title: MAxOA treatment annotations (maxo-annotations.tsv)
+description: >-
+  Medical actions for the phenotypic features of a disease, released as
+  maxo-annotations.tsv. One row is one TreatmentAnnotation. Attributes are in
+  column order. Empty cells are absent values.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  p2gx: https://w3id.org/P2GX/p2gx-schemas/
+default_prefix: p2gx
+default_range: string
+imports:
+  - p2gx_core
+
+see_also:
+  - https://github.com/monarch-initiative/maxo-annotations
+
+classes:
+  TreatmentAnnotation:
+    description: >-
+      A medical action applied to a phenotypic feature in persons with a disease,
+      with the publication it was taken from.
+    attributes:
+      disease_id:
+        description: Mondo identifier of the disease.
+        range: MondoId
+        required: true
+      disease_name:
+        description: Name of the disease.
+        range: Label
+        required: true
+      source_id:
+        description: Publication the annotation was taken from.
+        range: MaxoaSource
+        required: true
+      maxo_id:
+        description: MAxO term for the medical action.
+        range: MaxoId
+        required: true
+      maxo_name:
+        description: Label of the MAxO term.
+        range: Label
+        required: true
+      hpo_id:
+        description: HPO term for the phenotypic feature.
+        range: HpoId
+        required: true
+      relation:
+        description: How the medical action relates to the phenotypic feature.
+        range: MaxoaRelationEnum
+        required: true
+      evidence:
+        description: Kind of evidence for the annotation.
+        range: MaxoaEvidenceEnum
+        required: true
+      extension_id:
+        description: ChEBI term that specialises the medical action, e.g. the drug.
+        range: ChebiId
+      extension_name:
+        description: Label of the extension term.
+      comment:
+        description: Free text comment.
+      other:
+        description: Additional notes.
+      author:
+        description: ORCID of the curator.
+        range: OrcidCurie
+        required: true
+      last_updated:
+        description: Date of the last change.
+        range: IsoDate
+      created:
+        description: Date the annotation was created.
+        range: IsoDate
+        required: true
+
+types:
+  MaxoaSource:
+    typeof: string
+    description: PubMed identifier or address of an NCBI Bookshelf entry.
+    pattern: "^(PMID:\\d+|https://www\\.ncbi\\.nlm\\.nih\\.gov/books/NBK\\d+/?)$"
+
+enums:
+  MaxoaRelationEnum:
+    description: The relations in docs/_static/relations.csv of maxo-annotations.
+    permissible_values:
+      treats:
+        description: >-
+          The medical action can be used to treat the phenotypic feature in persons
+          with the disease.
+      prevents:
+        description: >-
+          The medical action can be used to prevent the phenotypic feature in
+          persons with the disease.
+      investigates:
+        description: >-
+          The medical action can be used to investigate the phenotypic feature in
+          persons with the disease.
+      contraindicated:
+        description: >-
+          The medical action should not be used because it may be harmful to persons
+          with the disease.
+      lack of observed response:
+        description: >-
+          The medical action was applied to persons with the disease without a
+          positive or negative response being observed.
+  MaxoaEvidenceEnum:
+    description: Evidence codes used in the treatment annotations.
+    permissible_values:
+      PCS:
+        description: Published clinical study.
+      TAS:
+        description: Traceable author statement.

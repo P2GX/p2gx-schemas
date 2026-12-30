@@ -1,0 +1,55 @@
+---
+id: https://w3id.org/P2GX/p2gx-schemas/hpoa_genes_to_disease
+name: hpoa_genes_to_disease
+title: HPOA genes to disease (genes_to_disease.txt)
+description: >-
+  Associations between genes and diseases, released as genes_to_disease.txt. One
+  row is one GeneToDiseaseAssociation.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  p2gx: https://w3id.org/P2GX/p2gx-schemas/
+default_prefix: p2gx
+default_range: string
+imports:
+  - p2gx_core
+
+see_also:
+  - https://obophenotype.github.io/human-phenotype-ontology/annotations/genes_to_disease/
+
+classes:
+  GeneToDiseaseAssociation:
+    description: An association between a gene and a disease.
+    attributes:
+      ncbi_gene_id:
+        description: >-
+          NCBI Gene identifier, with a prefix (unlike genes_to_phenotype.txt and
+          phenotype_to_genes.txt).
+        range: NcbiGeneCurie
+        required: true
+      gene_symbol:
+        description: Symbol of the gene.
+        range: GeneSymbol
+        required: true
+      association_type:
+        description: Kind of association.
+        range: GeneDiseaseAssociationTypeEnum
+        required: true
+      disease_id:
+        description: Disease the gene is associated with.
+        range: RareDiseaseId
+        required: true
+      source:
+        description: Address of the file the association was taken from.
+        required: true
+        pattern: "^(https?|ftp)://\\S+$"
+
+enums:
+  GeneDiseaseAssociationTypeEnum:
+    description: >-
+      Kinds of association in genes_to_disease.txt. The HPO documentation lists
+      the values without defining them.
+    permissible_values:
+      MENDELIAN:
+      POLYGENIC:
+      UNKNOWN:

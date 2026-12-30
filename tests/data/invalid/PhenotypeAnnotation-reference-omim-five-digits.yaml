@@ -1,0 +1,10 @@
+---
+database_id: OMIM:239000
+disease_name: Paget disease of bone 5, juvenile-onset
+hpo_id: HP:0003260
+reference:
+- OMIM:23900
+evidence: TAS
+aspect: P
+biocuration:
+- HPO:probinson[2009-02-17]

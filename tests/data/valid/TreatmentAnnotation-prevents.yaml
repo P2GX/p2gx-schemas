@@ -1,0 +1,12 @@
+---
+disease_id: MONDO:0010156
+disease_name: Spastic Paraplegia 20, Autosomal Recessive
+source_id: PMID:20301556
+maxo_id: MAXO:0000011
+maxo_name: physical therapy
+hpo_id: HP:0002355
+relation: prevents
+evidence: TAS
+author: ORCID:0000-0002-4142-7153
+last_updated: '2022-02-14'
+created: '2022-02-14'

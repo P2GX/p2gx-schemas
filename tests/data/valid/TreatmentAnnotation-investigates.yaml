@@ -1,0 +1,11 @@
+---
+disease_id: MONDO:0010200
+disease_name: Wilson disease
+source_id: PMID:31113589
+maxo_id: MAXO:0001175
+maxo_name: liver transplantation
+hpo_id: HP:0004448
+relation: investigates
+evidence: PCS
+author: ORCID:0000-0002-0736-9199
+created: '2024-07-22'

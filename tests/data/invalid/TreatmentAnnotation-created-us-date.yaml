@@ -1,0 +1,11 @@
+---
+disease_id: MONDO:0007542
+disease_name: Camurati-Engelmann disease
+source_id: PMID:10685567
+maxo_id: MAXO:0009025
+maxo_name: cochlear device implantation
+hpo_id: HP:0030038
+relation: treats
+evidence: PCS
+author: ORCID:0000-0002-0736-9199
+created: 7/16/24

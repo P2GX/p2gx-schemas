@@ -1,0 +1,11 @@
+---
+disease_id: MONDO:0008854
+disease_name: Bardet-biedl Syndrome 1
+source_id: PMID:20301537
+maxo_name: dietary intervention
+hpo_id: HP:0000819
+relation: treats
+evidence: TAS
+author: ORCID:0000-0001-7941-2961
+last_updated: '2023-01-31'
+created: '2022-01-06'

@@ -1,0 +1,12 @@
+---
+disease_id: OMIM:277480
+disease_name: Von Willebrand Disease, Type 3
+source_id: PMID:20301765
+maxo_id: MAXO:0000446
+maxo_name: desmopressin agent therapy
+hpo_id: HP:0008330
+relation: treats
+evidence: TAS
+author: ORCID:0000-0002-0736-9199
+last_updated: '2023-02-12'
+created: '2023-02-12'

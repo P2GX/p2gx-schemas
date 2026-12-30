@@ -1,0 +1,97 @@
+[build-system]
+requires = ["hatchling", "uv-dynamic-versioning"]
+build-backend = "hatchling.build"
+
+[project]
+name = "p2gx-schemas"
+description = "LinkML schemas and a validator for the HPOA and MAxOA annotation files"
+authors = [
+  {name = "Nico Matentzoglu", email = "nicolas.matentzoglu@gmail.com"},
+]
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["version"]
+
+dependencies = [
+  "click>=8.3.3",
+  "linkml>=1.12.2",
+  "linkml-runtime>=1.12.2",
+]
+
+[project.scripts]
+p2gx-schemas = "p2gx_schemas.cli:main"
+
+[project.urls]
+Repository = "https://github.com/P2GX/p2gx-schemas"
+Documentation = "https://P2GX.github.io/p2gx-schemas"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.12",
+    "mkdocs-material>=8.2.8",
+    "mkdocs-mermaid2-plugin>=1.1.1",
+    "mkdocs-pymdownx-material-extras>=2.5.6",
+    "jupyter>=1.0.0",
+    "mknotebooks>= 0.8.0",
+]
+
+# See https://hatch.pypa.io/latest/config/build/#file-selection for how to
+# explicitly include files other than default into the build distributions.
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/p2gx_schemas"]
+
+[tool.hatch.version]
+source = "uv-dynamic-versioning"
+
+# Ref.: https://github.com/ninoseki/uv-dynamic-versioning/
+[tool.uv-dynamic-versioning]
+vcs = "git"
+style = "pep440"
+fallback-version = "0.0.0"
+
+# Ref.: https://docs.pytest.org/en/stable/reference/reference.html#configuration-options
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# https://docs.astral.sh/ruff/configuration/
+[tool.ruff]
+line-length = 120
+exclude = [
+    "src/p2gx_schemas/_version.py",
+    "src/p2gx_schemas/datamodel",
+]
+# Set oldest supported Python version
+target-version = "py310"
+
+# Ref.: https://github.com/codespell-project/codespell
+[tool.codespell]
+skip = [
+  "LICENSE",
+  "pyproject.toml",
+  "uv.lock",
+  "project/*",
+  "src/p2gx_schemas/datamodel/p2gx_schemas_pydantic.py",
+  "src/p2gx_schemas/datamodel/p2gx_schemas.py",
+]
+
+# Reminder: words have to be lowercased for the ignore-words-list
+ignore-words-list = "linke"
+quiet-level = 3
+
+# Ref.: https://github.com/crate-ci/typos (spell checker)
+[tool.typos.default.extend-words]
+linke = "linke"
+
+[tool.typos.files]
+extend-exclude = [
+  "LICENSE",
+  "uv.lock",
+  "pyproject.toml",
+  "project/*",
+  "src/p2gx_schemas/datamodel/p2gx_schemas_pydantic.py",
+  "src/p2gx_schemas/datamodel/p2gx_schemas.py",
+]

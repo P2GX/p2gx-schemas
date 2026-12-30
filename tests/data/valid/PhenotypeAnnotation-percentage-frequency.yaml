@@ -1,0 +1,11 @@
+---
+database_id: OMIM:607155
+disease_name: Muscular dystrophy-dystroglycanopathy (limb-girdle), type C, 5
+hpo_id: HP:0008305
+reference:
+- OMIM:607155
+evidence: TAS
+frequency: 25%
+aspect: P
+biocuration:
+- HPO:probinson[2012-04-08]
