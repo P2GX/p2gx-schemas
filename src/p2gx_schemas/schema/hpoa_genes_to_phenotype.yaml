@@ -20,39 +20,137 @@ see_also:
 
 classes:
   GeneToPhenotypeAssociation:
-    description: A gene, an HPO term, and the disease that links them.
+    title: Genes and the phenotypes of their diseases
+    description: >-
+      For each gene, the HPO terms of the diseases it is associated with. A row
+      joins genes_to_disease.txt and phenotype.hpoa: the gene is linked to the
+      disease, and the disease is annotated with the term. It lists the annotated
+      terms only, not their ancestors.
+    annotations:
+      file_name: genes_to_phenotype.txt
+      command: hpoa
+      file_type: genes-to-phenotype
+      download: https://github.com/obophenotype/human-phenotype-ontology/releases/latest/download/genes_to_phenotype.txt
+    comments:
+      - >-
+        The link between gene and phenotype always goes through a disease. A row
+        does not say that a study observed the feature in carriers of a variant in
+        the gene.
+      - >-
+        Negative annotations are included without a mark. If the disease has the
+        term with `NOT` in phenotype.hpoa, the row is still here, with `-` as its
+        frequency. Join with phenotype.hpoa on `disease_id` and `hpo_id` to remove
+        these rows.
+      - >-
+        Diseases from OMIM and Orphanet only. DECIPHER diseases are left out.
+      - >-
+        The file includes terms for inheritance, clinical course, modifiers and
+        past medical history, not only phenotypic abnormalities.
+    see_also:
+      - https://obophenotype.github.io/human-phenotype-ontology/annotations/genes_to_phenotype/
+    examples:
+      - description: >-
+          All 15 examined persons with the disease OMIM:613287, which is caused by
+          AARS1, had distal muscle weakness.
+        object:
+          ncbi_gene_id: "16"
+          gene_symbol: AARS1
+          hpo_id: HP:0002460
+          hpo_name: Distal muscle weakness
+          frequency: 15/15
+          disease_id: OMIM:613287
     attributes:
       ncbi_gene_id:
-        description: NCBI Gene identifier, without a prefix.
+        description: >-
+          The gene, as an NCBI Gene identifier without a prefix. It is the stable
+          key for the gene.
         range: NcbiGeneNumber
         required: true
+        annotations:
+          about: gene
+        comments:
+          - >-
+            genes_to_disease.txt writes the same identifier with a prefix, as
+            `NCBIGene:16`. Add or remove the prefix before you join the two files.
+        examples:
+          - value: "16"
+            description: AARS1
       gene_symbol:
-        description: Symbol of the gene.
+        description: >-
+          The symbol of the gene, for display. It is `-` if no symbol was found for
+          the identifier.
         range: GeneSymbol
         required: true
+        annotations:
+          about: gene
+        examples:
+          - value: AARS1
+          - value: "-"
+            description: No symbol found, use `ncbi_gene_id`
       hpo_id:
-        description: HPO term the disease is annotated with.
+        description: >-
+          An HPO term that the disease in `disease_id` is annotated with. Ancestors
+          of the term are not listed, they are in phenotype_to_genes.txt.
         range: HpoId
         required: true
+        annotations:
+          about: phenotype
+        examples:
+          - value: HP:0002460
+            description: Distal muscle weakness
       hpo_name:
-        description: Label of the HPO term.
+        description: The label of the HPO term in `hpo_id`.
         range: Label
         required: true
+        annotations:
+          about: phenotype
+        examples:
+          - value: Distal muscle weakness
       frequency:
         description: >-
-          How often the feature occurs in persons with the disease, or "-" if it
-          is not known.
+          How many of the persons with the disease have the feature, taken from
+          `frequency` in phenotype.hpoa. It is `-` if that cell is empty. It is the
+          frequency in persons with the disease, not in carriers of a variant in the
+          gene.
         range: GeneToPhenotypeFrequency
         required: true
+        annotations:
+          about: detail
+        comments:
+          - >-
+            If phenotype.hpoa has several rows for the disease and the term, this is
+            the value of one of them. The counts are not added up. Use
+            phenotype.hpoa if you need the frequency over all studies.
+        see_also:
+          - https://obophenotype.github.io/human-phenotype-ontology/annotations/frequency/
+        examples:
+          - value: 15/15
+            description: All 15 examined persons
+          - value: HP:0040283
+            description: Occasional, 5 to 29% of persons
+          - value: "-"
+            description: Not known, or the annotation is negated
       disease_id:
-        description: Disease that links the gene and the HPO term.
+        description: >-
+          The disease that links the gene and the HPO term. The same gene and term
+          have one row for each disease that links them.
         range: RareDiseaseId
         required: true
+        annotations:
+          about: disease
+        examples:
+          - value: OMIM:613287
+            description: A disease in OMIM
+          - value: ORPHA:33364
+            description: A disease in Orphanet
 
 types:
   GeneToPhenotypeFrequency:
     typeof: string
     description: >-
-      A term below Frequency (HP:0040279), a count (15/15), a percentage (17%),
-      or "-" if the frequency is not known.
+      A count of affected and examined persons (15/15), a term below Frequency
+      (HP:0040279), a percentage (17%), or "-" if the frequency is not known. The
+      terms are HP:0040280 Obligate (100%), HP:0040281 Very frequent (80 to 99%),
+      HP:0040282 Frequent (30 to 79%), HP:0040283 Occasional (5 to 29%),
+      HP:0040284 Very rare (1 to 4%) and HP:0040285 Excluded (0%).
     pattern: "^(-|HP:004028[0-5]|\\d+/[1-9]\\d*|\\d+(\\.\\d+)?%)$"

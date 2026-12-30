@@ -4,14 +4,30 @@ theme:
   # https://www.mkdocs.org/user-guide/configuration/#theme
   name: material
   icon:
-    logo: material/book-open-page-variant
-  # palette:
-  #  scheme: slate
-  #  primary: cyan
+    logo: material/table-column
+  # Made to tell similar characters apart, such as 0 and O, or 1, l and I.
+  font:
+    text: Atkinson Hyperlegible Next
+    code: Atkinson Hyperlegible Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Use dark colours
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Use light colours
   features:
     - content.tabs.link
     - header.autohide      # maximum screen space during scrolling
-    - navigation.expand    # optimize user experience
+    - navigation.sections
     - navigation.instant   # optimize user experience
     - navigation.instant.progress
     - navigation.tracking  # update address bar
@@ -19,27 +35,17 @@ theme:
     - content.code.copy    # enable copy to clipboard
 
 # extra css/js see https://www.mkdocs.org/user-guide/customizing-your-theme/
-extra_css: []
+extra_css:
+  - css/files.css
 extra_javascript: []
 
 plugins:
   - search
   - mknotebooks:
       execute: false
-  - mermaid2:
-      version: 11.4.1
-  # https://pypi.org/project/mkdocs-pymdownx-material-extras
-  - mkdocs_pymdownx_material_extras:
 
 markdown_extensions:
-  - pymdownx.superfences:
-      # https://mkdocs-mermaid2.readthedocs.io/en/latest/superfences
-      # custom code highlighting rules
-      custom_fences:
-        - name: mermaid
-          # disable code highlighting to display diagrams
-          format: !!python/name:pymdownx.superfences.fence_code_format
-          class: mermaid
+  - pymdownx.superfences
   # https://facelessuser.github.io/pymdown-extensions/extensions/magiclink/
   # auto-link HTML, FTP, and email links
   - pymdownx.magiclink
@@ -55,17 +61,34 @@ markdown_extensions:
   # https://squidfunk.github.io/mkdocs-material/setup/extensions/python-markdown/#markdown-in-html
   # write markdown inside of HTML
   - md_in_html
+  # docs/index.md includes the generated start page
+  - pymdownx.snippets
 
 watch:
   - src/p2gx_schemas/schema
 
 nav:
-  - Home: index.md
-  - Schema: elements/index.md
+  - Annotation files: index.md
+  - HPO annotations:
+      - phenotype.hpoa: elements/classes/PhenotypeAnnotation.md
+      - genes_to_phenotype.txt: elements/classes/GeneToPhenotypeAssociation.md
+      - phenotype_to_genes.txt: elements/classes/PhenotypeToGeneAssociation.md
+      - genes_to_disease.txt: elements/classes/GeneToDiseaseAssociation.md
+  - MAxO annotations:
+      - maxo-annotations.tsv: elements/classes/TreatmentAnnotation.md
+      - maxo_diagnostic_annotations.tsv: elements/classes/DiagnosticAnnotation.md
+  - Check your files: validate.md
   - About: about.md
 
 exclude_docs: |
   /templates-linkml/
+  # Included in index.md
+  /elements/index.md
+  # Shown on the page of the file
+  /elements/classes/*FileHeader.md
+  # Slot pages mix columns that have the same name in several files
+  /elements/slots/
+  /elements/schemas/
 
 site_url: https://P2GX.github.io/p2gx-schemas
 repo_url: https://github.com/P2GX/p2gx-schemas

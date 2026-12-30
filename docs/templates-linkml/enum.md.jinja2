@@ -1,0 +1,18 @@
+{%- import "macros.jinja2" as m -%}
+---
+title: {{ element.name }}
+---
+
+# {{ element.name }}
+
+{{ element.description }}
+
+| Value | Meaning |
+| --- | --- |
+{% for pv in element.permissible_values.values() -%}
+| `{{ pv.text }}` | {{ pv.description or "" }}{% if pv.meaning %} [{{ pv.meaning }}]({{ schemaview.expand_curie(pv.meaning) }}){% endif %} |
+{% endfor %}
+
+## Used in
+
+{{ m.used_in(schemaview, element.name) }}

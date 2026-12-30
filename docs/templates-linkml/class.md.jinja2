@@ -1,0 +1,93 @@
+{%- import "macros.jinja2" as m -%}
+{%- import "release_profile.jinja2" as release -%}
+{%- set slots = schemaview.class_induced_slots(element.name) -%}
+{%- set file_name = m.note(element, "file_name") or element.name -%}
+{%- set counts = release.profile.get(element.name) -%}
+{%- set header = schemaview.get_class(m.note(element, "header_class")) if m.note(element, "header_class") else none -%}
+{%- set schema_file = element.from_schema.split("/")|last ~ ".yaml" -%}
+---
+title: {{ file_name }}
+search:
+  boost: 10
+---
+
+# {{ file_name }}
+
+<p class="p2-subtitle">{{ element.title or "" }}</p>
+
+{{ element.description }}
+
+{% if counts %}
+<ul class="p2-facts p2-facts-file">
+<li><strong>{{ "{:,}".format(counts.rows) }}</strong> rows in {{ counts.release }}</li>
+<li><strong>{{ slots|length }}</strong> columns, separated by tabs</li>
+{% if m.note(element, "download") %}<li><a href="{{ m.note(element, "download") }}">Download the latest file</a></li>{% endif %}
+</ul>
+{% endif %}
+
+{% for e in element.examples if e.object %}
+## A released row
+
+{{ e.description }}
+
+<div class="p2-row" role="list" aria-label="Cells of the row">
+{% for s in slots -%}
+{%- set cell = e.object[s.name] -%}
+<a class="p2-cell p2-{{ m.kind(s) }}{% if not cell %} p2-empty{% endif %}" role="listitem" href="#{{ s.name }}"><span class="p2-cell-name">{{ s.name }}</span><span class="p2-cell-value">{% if not cell %}empty{% elif s.multivalued %}{{ cell|join(";")|e }}{% else %}{{ cell|e }}{% endif %}</span></a>
+{% endfor -%}
+</div>
+<ul class="p2-legend">
+{% set present = [] %}{% for s in slots %}{% if m.kind(s) not in present %}{{ present.append(m.kind(s)) or "" }}{% endif %}{% endfor -%}
+{% for key, label in m.kinds.items() if key in present %}<li class="p2-{{ key }}">{{ label }}</li>
+{% endfor -%}
+</ul>
+{% endfor %}
+
+{% if element.comments %}
+## Before you use this file
+
+<div class="p2-notes p2-notes-file" markdown="1">
+{% for c in element.comments %}
+- {{ c }}
+{% endfor %}
+</div>
+{% endif %}
+
+## Columns
+
+{% for s in slots %}
+{{ m.column(schemaview, s, loop.index, counts) }}
+{% endfor %}
+
+{% if header %}
+## Lines at the top of the file
+
+The file starts with lines of the form `#key: value`, before the column names.
+
+{% for s in schemaview.class_induced_slots(header.name) %}
+{{ m.column(schemaview, s, none, none, prefix="top-", label="#" ~ s.name|replace("_", "-")) }}
+{% endfor %}
+{% endif %}
+
+## Check a file
+
+{% if m.note(element, "command") %}
+```bash
+pip install p2gx-schemas
+p2gx-schemas {{ m.note(element, "command") }} validate {{ file_name }}
+```
+
+See [Check your files](../../validate.md) for the output. The schema is [{{ schema_file }}](https://github.com/P2GX/p2gx-schemas/blob/main/src/p2gx_schemas/schema/{{ schema_file }}), class `{{ element.name }}`. This prints it as JSON Schema:
+
+```bash
+p2gx-schemas {{ m.note(element, "command") }} schema {{ m.note(element, "file_type") }} --format json-schema
+```
+{% endif %}
+
+{% if element.see_also %}
+## Sources
+
+{% for u in element.see_also %}
+- <{{ u }}>
+{% endfor %}
+{% endif %}

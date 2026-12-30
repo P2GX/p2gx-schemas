@@ -20,25 +20,103 @@ see_also:
 
 classes:
   PhenotypeToGeneAssociation:
-    description: An HPO term, a gene, and the disease that links them.
+    title: Phenotypes and the genes of their diseases
+    description: >-
+      For each HPO term, all genes linked to the term or to any term below it. Use
+      it to get the genes for a broad term such as Abnormality of the
+      cardiovascular system without reading the ontology. It is the opposite view
+      of genes_to_phenotype.txt, with the ancestors added.
+    annotations:
+      file_name: phenotype_to_genes.txt
+      command: hpoa
+      file_type: phenotype-to-genes
+      download: https://github.com/obophenotype/human-phenotype-ontology/releases/latest/download/phenotype_to_genes.txt
+    comments:
+      - >-
+        The genes of a term are complete, the diseases are not. For a term with
+        annotated terms below it, a gene is listed with the diseases of only one of
+        those terms. For the diseases of a gene, use genes_to_phenotype.txt or
+        genes_to_disease.txt.
+      - >-
+        Negative annotations are included without a mark, as in
+        genes_to_phenotype.txt.
+      - >-
+        The HPO documentation says that the file only has terms below Phenotypic
+        abnormality (HP:0000118). The released file also has inheritance, clinical
+        course, modifiers, past medical history and the root term All (HP:0000001).
+      - >-
+        Do not count rows to compare terms. Broad terms contain the genes of all
+        terms below them.
+      - >-
+        Diseases from OMIM and Orphanet only. DECIPHER diseases are left out, and so
+        are genes without a symbol.
+    see_also:
+      - https://obophenotype.github.io/human-phenotype-ontology/annotations/phenotype_to_genes/
+    examples:
+      - description: >-
+          SNX27 is linked to Abnormal hair whorl through the disease OMIM:621591.
+        object:
+          hpo_id: HP:0010721
+          hpo_name: Abnormal hair whorl
+          ncbi_gene_id: "81609"
+          gene_symbol: SNX27
+          disease_id: OMIM:621591
     attributes:
       hpo_id:
-        description: HPO term the disease is annotated with, or an ancestor of it.
+        description: >-
+          An HPO term. The disease in `disease_id` is annotated with this term or
+          with a term below it. The file does not say which of the two it is, check
+          genes_to_phenotype.txt for the annotated term.
         range: HpoId
         required: true
+        annotations:
+          about: phenotype
+        examples:
+          - value: HP:0010721
+            description: Abnormal hair whorl
+          - value: HP:0000118
+            description: Phenotypic abnormality, with the genes of all terms below it
       hpo_name:
-        description: Label of the HPO term.
+        description: The label of the HPO term in `hpo_id`.
         range: Label
         required: true
+        annotations:
+          about: phenotype
+        examples:
+          - value: Abnormal hair whorl
       ncbi_gene_id:
-        description: NCBI Gene identifier, without a prefix.
+        description: >-
+          The gene, as an NCBI Gene identifier without a prefix. It is the stable
+          key for the gene.
         range: NcbiGeneNumber
         required: true
+        annotations:
+          about: gene
+        comments:
+          - >-
+            genes_to_disease.txt writes the same identifier with a prefix, as
+            `NCBIGene:81609`. Add or remove the prefix before you join the two files.
+        examples:
+          - value: "81609"
+            description: SNX27
       gene_symbol:
-        description: Symbol of the gene.
+        description: The symbol of the gene, for display.
         range: GeneSymbol
         required: true
+        annotations:
+          about: gene
+        examples:
+          - value: SNX27
       disease_id:
-        description: Disease that links the HPO term and the gene.
+        description: >-
+          A disease that links the gene and the HPO term. For broad terms this is
+          not the full list of diseases, see the notes on the file.
         range: RareDiseaseId
         required: true
+        annotations:
+          about: disease
+        examples:
+          - value: OMIM:621591
+            description: A disease in OMIM
+          - value: ORPHA:506358
+            description: A disease in Orphanet

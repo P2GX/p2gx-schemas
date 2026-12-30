@@ -70,7 +70,7 @@ DEFAULT_ = P2GX
 
 # Types
 class AnnotationReference(String):
-    """ PubMed, OMIM, Orphanet or DECIPHER identifier, ISBN or web address. """
+    """ A publication (PMID), an entry in OMIM, Orphanet or DECIPHER, a book (ISBN) or a web address. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "AnnotationReference"
@@ -78,7 +78,7 @@ class AnnotationReference(String):
 
 
 class PhenotypeFrequency(String):
-    """ A term below Frequency (HP:0040279), a count of affected persons in a cohort (7/13) or a percentage (17%). The HPO documentation plans to disallow percentages. """
+    """ A count of affected and examined persons (7/13), a term below Frequency (HP:0040279) or a percentage (17%). The terms are HP:0040280 Obligate (100%), HP:0040281 Very frequent (80 to 99%), HP:0040282 Frequent (30 to 79%), HP:0040283 Occasional (5 to 29%), HP:0040284 Very rare (1 to 4%) and HP:0040285 Excluded (0%). """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "PhenotypeFrequency"
@@ -94,7 +94,7 @@ class BiocurationEntry(String):
 
 
 class GeneToPhenotypeFrequency(String):
-    """ A term below Frequency (HP:0040279), a count (15/15), a percentage (17%), or "-" if the frequency is not known. """
+    """ A count of affected and examined persons (15/15), a term below Frequency (HP:0040279), a percentage (17%), or "-" if the frequency is not known. The terms are HP:0040280 Obligate (100%), HP:0040281 Very frequent (80 to 99%), HP:0040282 Frequent (30 to 79%), HP:0040283 Occasional (5 to 29%), HP:0040284 Very rare (1 to 4%) and HP:0040285 Excluded (0%). """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "GeneToPhenotypeFrequency"
@@ -118,7 +118,7 @@ class Label(String):
 
 
 class HpoId(String):
-    """ Identifier of an HPO term. """
+    """ Identifier of a term in the Human Phenotype Ontology, e.g. HP:0001166. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "HpoId"
@@ -126,7 +126,7 @@ class HpoId(String):
 
 
 class MaxoId(String):
-    """ Identifier of a MAxO term. """
+    """ Identifier of a term in the Medical Action Ontology, e.g. MAXO:0001175. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "MaxoId"
@@ -134,7 +134,7 @@ class MaxoId(String):
 
 
 class MondoId(String):
-    """ Identifier of a Mondo disease. """
+    """ Identifier of a disease in Mondo, e.g. MONDO:0010200. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "MondoId"
@@ -142,7 +142,7 @@ class MondoId(String):
 
 
 class ChebiId(String):
-    """ Identifier of a ChEBI chemical entity. """
+    """ Identifier of a substance in ChEBI, e.g. CHEBI:6367. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "ChebiId"
@@ -150,7 +150,7 @@ class ChebiId(String):
 
 
 class RareDiseaseId(String):
-    """ Identifier of a disease in OMIM, Orphanet or DECIPHER. """
+    """ Identifier of a disease in OMIM (OMIM:154700), Orphanet (ORPHA:79414) or DECIPHER (DECIPHER:16). """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "RareDiseaseId"
@@ -174,7 +174,7 @@ class NcbiGeneCurie(String):
 
 
 class GeneSymbol(String):
-    """ Gene symbol, or "-" if NCBI Gene has none. """
+    """ Gene symbol, or "-" if no symbol was found. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "GeneSymbol"
@@ -182,7 +182,7 @@ class GeneSymbol(String):
 
 
 class OrcidCurie(String):
-    """ ORCID of a person, with the ORCID prefix. """
+    """ ORCID of a person with the prefix, e.g. ORCID:0000-0002-0736-9199. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "OrcidCurie"
@@ -204,8 +204,9 @@ class IsoDate(String):
 @dataclass(repr=False)
 class PhenotypeAnnotation(YAMLRoot):
     """
-    A phenotypic feature, mode of inheritance or course that is present, or explicitly absent, in persons with a
-    disease.
+    The main annotation file of the HPO project. Each row says that a phenotypic feature, a mode of inheritance or a
+    clinical course is present, or explicitly absent, in persons with a disease, and gives the source for it. The
+    three gene files are derived from this one.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -329,7 +330,9 @@ class PhenotypeFileHeader(YAMLRoot):
 @dataclass(repr=False)
 class GeneToPhenotypeAssociation(YAMLRoot):
     """
-    A gene, an HPO term, and the disease that links them.
+    For each gene, the HPO terms of the diseases it is associated with. A row joins genes_to_disease.txt and
+    phenotype.hpoa: the gene is linked to the disease, and the disease is annotated with the term. It lists the
+    annotated terms only, not their ancestors.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -382,7 +385,9 @@ class GeneToPhenotypeAssociation(YAMLRoot):
 @dataclass(repr=False)
 class PhenotypeToGeneAssociation(YAMLRoot):
     """
-    An HPO term, a gene, and the disease that links them.
+    For each HPO term, all genes linked to the term or to any term below it. Use it to get the genes for a broad term
+    such as Abnormality of the cardiovascular system without reading the ontology. It is the opposite view of
+    genes_to_phenotype.txt, with the ancestors added.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -429,7 +434,8 @@ class PhenotypeToGeneAssociation(YAMLRoot):
 @dataclass(repr=False)
 class GeneToDiseaseAssociation(YAMLRoot):
     """
-    An association between a gene and a disease.
+    The gene and disease pairs that the HPO project uses to connect genes with phenotypes. They are taken from NCBI
+    for OMIM diseases and from Orphanet for Orphanet diseases, and are not curated by the HPO team.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -476,7 +482,9 @@ class GeneToDiseaseAssociation(YAMLRoot):
 @dataclass(repr=False)
 class TreatmentAnnotation(YAMLRoot):
     """
-    A medical action applied to a phenotypic feature in persons with a disease, with the publication it was taken from.
+    Medical actions for persons with a rare disease, such as drugs, surgery, diets or things to avoid. Each row links
+    an action to a phenotypic feature in a disease, says whether the action treats or prevents it or should be
+    avoided, and cites the publication.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -573,7 +581,9 @@ class TreatmentAnnotation(YAMLRoot):
 @dataclass(repr=False)
 class DiagnosticAnnotation(YAMLRoot):
     """
-    A medical action through which a phenotypic feature can be observed.
+    For each HPO term, the medical actions that can show whether a person has the feature. For example, rib fusion can
+    be seen on a chest radiograph. The rows do not depend on a disease, the same action works for every disease with
+    the feature.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -659,7 +669,7 @@ class QualifierEnum(EnumDefinitionImpl):
     """
     NOT = PermissibleValue(
         text="NOT",
-        description="The disease is not characterised by the HPO term.")
+        description="Persons with the disease do not have the feature.")
 
     _defn = EnumDefinition(
         name="QualifierEnum",
@@ -672,13 +682,13 @@ class HpoaEvidenceEnum(EnumDefinitionImpl):
     """
     IEA = PermissibleValue(
         text="IEA",
-        description="Inferred from electronic annotation, by parsing the clinical features sections of OMIM.")
+        description="""Inferred from electronic annotation: text mining of the clinical descriptions in OMIM, used until about 2018.""")
     PCS = PermissibleValue(
         text="PCS",
-        description="Published clinical study, normally with a PubMed identifier.")
+        description="""Published clinical study: curated from an article, normally with a PubMed identifier in `reference`.""")
     TAS = PermissibleValue(
         text="TAS",
-        description="""Traceable author statement, e.g. a review or a disease entry in OMIM or Orphanet that points to the original publication.""")
+        description="""Traceable author statement: taken from a review or a disease entry in OMIM or Orphanet that refers to the original publication.""")
 
     _defn = EnumDefinition(
         name="HpoaEvidenceEnum",
@@ -691,10 +701,10 @@ class AnnotationSexEnum(EnumDefinitionImpl):
     """
     MALE = PermissibleValue(
         text="MALE",
-        description="The annotation is limited to males.")
+        description="The row applies to males only.")
     FEMALE = PermissibleValue(
         text="FEMALE",
-        description="The annotation is limited to females.")
+        description="The row applies to females only.")
 
     _defn = EnumDefinition(
         name="AnnotationSexEnum",
@@ -707,23 +717,23 @@ class AspectEnum(EnumDefinitionImpl):
     """
     P = PermissibleValue(
         text="P",
-        description="Phenotypic abnormality.",
+        description="Phenotypic abnormality, e.g. Seizure.",
         meaning=HP["0000118"])
     I = PermissibleValue(
         text="I",
-        description="Mode of inheritance.",
+        description="Mode of inheritance, e.g. Autosomal recessive inheritance.",
         meaning=HP["0000005"])
     C = PermissibleValue(
         text="C",
-        description="Clinical course.",
+        description="Clinical course, e.g. the onset of the disease or its mortality.",
         meaning=HP["0031797"])
     M = PermissibleValue(
         text="M",
-        description="Clinical modifier.",
+        description="Clinical modifier, e.g. Variable expressivity.",
         meaning=HP["0012823"])
     H = PermissibleValue(
         text="H",
-        description="Past medical history.",
+        description="Past medical history, e.g. Maternal diabetes.",
         meaning=HP["0032443"])
 
     _defn = EnumDefinition(
@@ -733,15 +743,22 @@ class AspectEnum(EnumDefinitionImpl):
 
 class GeneDiseaseAssociationTypeEnum(EnumDefinitionImpl):
     """
-    Kinds of association in genes_to_disease.txt. The HPO documentation lists the values without defining them.
+    Kinds of association in genes_to_disease.txt. The HPO documentation lists the values without defining them. The
+    descriptions here follow the code that writes the file.
     """
-    MENDELIAN = PermissibleValue(text="MENDELIAN")
-    POLYGENIC = PermissibleValue(text="POLYGENIC")
-    UNKNOWN = PermissibleValue(text="UNKNOWN")
+    MENDELIAN = PermissibleValue(
+        text="MENDELIAN",
+        description="An OMIM disease that NCBI links to the gene without calling the link a susceptibility.")
+    POLYGENIC = PermissibleValue(
+        text="POLYGENIC",
+        description="""An OMIM disease that NCBI links to the gene with the comment \"susceptibility\": variants raise the risk but do not cause the disease on their own.""")
+    UNKNOWN = PermissibleValue(
+        text="UNKNOWN",
+        description="An Orphanet disease. The kind of association is not taken over from Orphanet.")
 
     _defn = EnumDefinition(
         name="GeneDiseaseAssociationTypeEnum",
-        description="""Kinds of association in genes_to_disease.txt. The HPO documentation lists the values without defining them.""",
+        description="""Kinds of association in genes_to_disease.txt. The HPO documentation lists the values without defining them. The descriptions here follow the code that writes the file.""",
     )
 
 class MaxoaRelationEnum(EnumDefinitionImpl):
@@ -782,7 +799,7 @@ class MaxoaEvidenceEnum(EnumDefinitionImpl):
         description="Published clinical study.")
     TAS = PermissibleValue(
         text="TAS",
-        description="Traceable author statement.")
+        description="Traceable author statement, e.g. in a review that refers to the original publication.")
 
     _defn = EnumDefinition(
         name="MaxoaEvidenceEnum",

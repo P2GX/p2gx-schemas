@@ -21,23 +21,25 @@ types:
     pattern: "\\S"
   HpoId:
     typeof: string
-    description: Identifier of an HPO term.
+    description: Identifier of a term in the Human Phenotype Ontology, e.g. HP:0001166.
     pattern: "^HP:\\d{7}$"
   MaxoId:
     typeof: string
-    description: Identifier of a MAxO term.
+    description: Identifier of a term in the Medical Action Ontology, e.g. MAXO:0001175.
     pattern: "^MAXO:\\d{7}$"
   MondoId:
     typeof: string
-    description: Identifier of a Mondo disease.
+    description: Identifier of a disease in Mondo, e.g. MONDO:0010200.
     pattern: "^MONDO:\\d{7}$"
   ChebiId:
     typeof: string
-    description: Identifier of a ChEBI chemical entity.
+    description: Identifier of a substance in ChEBI, e.g. CHEBI:6367.
     pattern: "^CHEBI:\\d+$"
   RareDiseaseId:
     typeof: string
-    description: Identifier of a disease in OMIM, Orphanet or DECIPHER.
+    description: >-
+      Identifier of a disease in OMIM (OMIM:154700), Orphanet (ORPHA:79414) or
+      DECIPHER (DECIPHER:16).
     pattern: "^(OMIM:\\d{6}|ORPHA:\\d+|DECIPHER:\\d+)$"
   NcbiGeneNumber:
     typeof: string
@@ -49,11 +51,11 @@ types:
     pattern: "^NCBIGene:\\d+$"
   GeneSymbol:
     typeof: string
-    description: Gene symbol, or "-" if NCBI Gene has none.
+    description: Gene symbol, or "-" if no symbol was found.
     pattern: "^\\S+$"
   OrcidCurie:
     typeof: string
-    description: ORCID of a person, with the ORCID prefix.
+    description: ORCID of a person with the prefix, e.g. ORCID:0000-0002-0736-9199.
     pattern: "^ORCID:\\d{4}-\\d{4}-\\d{4}-\\d{3}[\\dX]$"
   IsoDate:
     typeof: string

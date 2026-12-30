@@ -20,34 +20,107 @@ see_also:
 
 classes:
   DiagnosticAnnotation:
-    description: A medical action through which a phenotypic feature can be observed.
+    title: How to observe a phenotype
+    description: >-
+      For each HPO term, the medical actions that can show whether a person has the
+      feature. For example, rib fusion can be seen on a chest radiograph. The rows
+      do not depend on a disease, the same action works for every disease with the
+      feature.
+    annotations:
+      file_name: maxo_diagnostic_annotations.tsv
+      command: maxoa
+      file_type: diagnostic
+      header_class: DiagnosticFileHeader
+      download: https://raw.githubusercontent.com/monarch-initiative/maxo-annotations/main/data/poet/maxo_diagnostic_annotations.tsv
+    comments:
+      - >-
+        A term has one row per action, and separate rows for before and after birth.
+      - >-
+        The file is not in the MAxO releases. The download is the current version in
+        the maxo-annotations repository.
+    see_also:
+      - https://monarch-initiative.github.io/maxo-annotations/format_diagnostic.html
+      - https://monarch-initiative.github.io/maxo-annotations/guidelines.html
+    examples:
+      - description: >-
+          An abnormal body height can be seen before birth by fetal ultrasonography.
+        object:
+          hpo_id: HP:0000002
+          hpo_label: Abnormality of body height
+          predicate_id: is_prenatally_observable_through
+          maxo_id: MAXO:0000520
+          maxo_label: fetal ultrasonography
+          creator_id: ORCID:0000-0003-1502-5000
     attributes:
       hpo_id:
-        description: HPO term for the phenotypic feature.
+        description: The phenotypic feature to look for, as an HPO term.
         range: HpoId
         required: true
+        annotations:
+          about: phenotype
+        examples:
+          - value: HP:0000902
+            description: Rib fusion
       hpo_label:
-        description: Label of the HPO term.
+        description: >-
+          The label of the HPO term in `hpo_id`. The HPOA files call this column
+          `hpo_name`.
         range: Label
         required: true
+        annotations:
+          about: phenotype
+        examples:
+          - value: Rib fusion
       predicate_id:
-        description: How the feature is observable through the medical action.
+        description: >-
+          Whether the action shows the feature after birth or before birth.
         range: DiagnosticPredicateEnum
         required: true
+        annotations:
+          about: action
+        examples:
+          - value: is_observable_through
+            description: Rib fusion on a chest radiograph
+          - value: is_prenatally_observable_through
+            description: Rib fusion by fetal ultrasonography
       maxo_id:
-        description: MAxO term for the medical action.
+        description: >-
+          The medical action that can show the feature, as a term of the Medical
+          Action Ontology. It can be a procedure or an examination by a specialist.
         range: MaxoId
         required: true
+        annotations:
+          about: action
+        examples:
+          - value: MAXO:0000487
+            description: clinical assessment
+          - value: MAXO:0000520
+            description: fetal ultrasonography
       maxo_label:
-        description: Label of the MAxO term.
+        description: >-
+          The label of the MAxO term in `maxo_id`. The treatment file calls this
+          column `maxo_name`.
         range: Label
         required: true
+        annotations:
+          about: action
+        examples:
+          - value: fetal ultrasonography
       creator_id:
-        description: ORCID of the curator.
+        description: The curator who made the annotation, as an ORCID.
         range: OrcidCurie
         required: true
+        annotations:
+          about: provenance
+        comments:
+          - >-
+            Some rows have the ORCID without the prefix `ORCID:`. The schema reports
+            them.
+        examples:
+          - value: ORCID:0000-0003-1502-5000
 
   DiagnosticFileHeader:
+    title: Lines at the top of maxo_diagnostic_annotations.tsv
     description: >-
       The "#key: value" lines at the top of the file.
     attributes:
@@ -55,10 +128,18 @@ classes:
         description: What the file contains.
         range: Label
         required: true
+        annotations:
+          about: provenance
+        examples:
+          - value: "MAxO/HPO curation file: diagnostic observability of HPO terms"
       version:
         description: Date of the file.
         range: IsoDate
         required: true
+        annotations:
+          about: provenance
+        examples:
+          - value: "2025-05-31"
 
 enums:
   DiagnosticPredicateEnum:

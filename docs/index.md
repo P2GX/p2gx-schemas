@@ -1,6 +1,8 @@
-# p2gx-schemas
+---
+title: Annotation files
+hide:
+  - navigation
+  - toc
+---
 
-LinkML schemas and a validator for the HPOA and MAxOA annotation files
-
-- [Source, usage and releasing](https://github.com/P2GX/p2gx-schemas)
-- Auto-generated [schema documentation](elements/index.md)
+--8<-- "docs/elements/index.md"

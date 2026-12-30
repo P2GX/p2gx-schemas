@@ -19,37 +19,124 @@ see_also:
 
 classes:
   GeneToDiseaseAssociation:
-    description: An association between a gene and a disease.
+    title: Genes and their diseases
+    description: >-
+      The gene and disease pairs that the HPO project uses to connect genes with
+      phenotypes. They are taken from NCBI for OMIM diseases and from Orphanet for
+      Orphanet diseases, and are not curated by the HPO team.
+    annotations:
+      file_name: genes_to_disease.txt
+      command: hpoa
+      file_type: genes-to-disease
+      download: https://github.com/obophenotype/human-phenotype-ontology/releases/latest/download/genes_to_disease.txt
+    comments:
+      - >-
+        The same disease can be in the file twice, once with its OMIM and once with
+        its Orphanet identifier.
+      - >-
+        A disease can be listed here without phenotype annotations. Such pairs do not
+        occur in genes_to_phenotype.txt.
+    see_also:
+      - https://obophenotype.github.io/human-phenotype-ontology/annotations/genes_to_disease/
+    examples:
+      - description: CARD9 is associated with the disease OMIM:212050.
+        object:
+          ncbi_gene_id: NCBIGene:64170
+          gene_symbol: CARD9
+          association_type: MENDELIAN
+          disease_id: OMIM:212050
+          source: ftp://ftp.ncbi.nlm.nih.gov/gene/DATA/mim2gene_medgen
     attributes:
       ncbi_gene_id:
         description: >-
-          NCBI Gene identifier, with a prefix (unlike genes_to_phenotype.txt and
-          phenotype_to_genes.txt).
+          The gene, as an NCBI Gene identifier with the prefix `NCBIGene`. It is the
+          stable key for the gene.
         range: NcbiGeneCurie
         required: true
+        annotations:
+          about: gene
+        comments:
+          - >-
+            genes_to_phenotype.txt and phenotype_to_genes.txt write the same
+            identifier without the prefix, as `64170`. Add or remove the prefix
+            before you join the files.
+        examples:
+          - value: NCBIGene:64170
+            description: CARD9
       gene_symbol:
-        description: Symbol of the gene.
+        description: >-
+          The symbol of the gene, for display. It is `-` if no symbol was found for
+          the identifier.
         range: GeneSymbol
         required: true
+        annotations:
+          about: gene
+        examples:
+          - value: CARD9
+          - value: "-"
+            description: No symbol found, use `ncbi_gene_id`
       association_type:
-        description: Kind of association.
+        description: >-
+          Whether the gene causes the disease or contributes to the risk for it, as
+          far as the source says so.
         range: GeneDiseaseAssociationTypeEnum
         required: true
+        annotations:
+          about: detail
+        comments:
+          - >-
+            The value follows from the source. It is `MENDELIAN` or `POLYGENIC` for
+            OMIM diseases and always `UNKNOWN` for Orphanet diseases, so a filter on
+            `MENDELIAN` removes all Orphanet rows.
+        see_also:
+          - https://github.com/monarch-initiative/phenol/blob/master/phenol-annotations/src/main/java/org/monarchinitiative/phenol/annotations/assoc/Mim2GeneMedgenLoader.java
+        examples:
+          - value: MENDELIAN
+            description: CARD9 and OMIM:212050
       disease_id:
-        description: Disease the gene is associated with.
+        description: >-
+          The disease, as an OMIM or Orphanet identifier. It is the same identifier
+          as `database_id` in phenotype.hpoa.
         range: RareDiseaseId
         required: true
+        annotations:
+          about: disease
+        examples:
+          - value: OMIM:212050
+            description: A disease in OMIM
+          - value: ORPHA:79414
+            description: Woolly hair nevus in Orphanet
       source:
-        description: Address of the file the association was taken from.
+        description: >-
+          Address of the file the pair was taken from: `mim2gene_medgen` of NCBI for
+          OMIM diseases, `en_product6.xml` of Orphanet for Orphanet diseases.
         required: true
         pattern: "^(https?|ftp)://\\S+$"
+        annotations:
+          about: provenance
+        examples:
+          - value: ftp://ftp.ncbi.nlm.nih.gov/gene/DATA/mim2gene_medgen
+            description: OMIM diseases
+          - value: http://www.orphadata.org/data/xml/en_product6.xml
+            description: Orphanet diseases
 
 enums:
   GeneDiseaseAssociationTypeEnum:
     description: >-
       Kinds of association in genes_to_disease.txt. The HPO documentation lists
-      the values without defining them.
+      the values without defining them. The descriptions here follow the code that
+      writes the file.
     permissible_values:
       MENDELIAN:
+        description: >-
+          An OMIM disease that NCBI links to the gene without calling the link a
+          susceptibility.
       POLYGENIC:
+        description: >-
+          An OMIM disease that NCBI links to the gene with the comment
+          "susceptibility": variants raise the risk but do not cause the disease on
+          their own.
       UNKNOWN:
+        description: >-
+          An Orphanet disease. The kind of association is not taken over from
+          Orphanet.

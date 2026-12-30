@@ -20,62 +20,221 @@ see_also:
 
 classes:
   TreatmentAnnotation:
+    title: Treatments for the phenotypes of a disease
     description: >-
-      A medical action applied to a phenotypic feature in persons with a disease,
-      with the publication it was taken from.
+      Medical actions for persons with a rare disease, such as drugs, surgery,
+      diets or things to avoid. Each row links an action to a phenotypic feature in
+      a disease, says whether the action treats or prevents it or should be avoided,
+      and cites the publication.
+    annotations:
+      file_name: maxo-annotations.tsv
+      command: maxoa
+      file_type: treatment
+      download: https://github.com/monarch-initiative/MAxO/releases/latest/download/maxo-annotations.tsv
+    comments:
+      - >-
+        This is a record of the literature, not a treatment guideline. A row can be
+        based on a case report or a small number of persons.
+      - >-
+        Read `relation` before you use a row. Some rows say that an action is
+        contraindicated or had no observed effect.
+      - >-
+        Diseases are Mondo identifiers, the HPOA files use OMIM, Orphanet and
+        DECIPHER. You need the Mondo mappings to join them.
+      - >-
+        The released file has rows that do not follow this schema, for example dates
+        like `7/20/24` and Mondo identifiers in `hpo_id`. Run the validator to list
+        them.
+    see_also:
+      - https://monarch-initiative.github.io/maxo-annotations/guidelines.html
+      - https://monarch-initiative.github.io/maxo-annotations/structure.html
+    examples:
+      - description: >-
+          Sodium channel inhibitors, here lamotrigine, are contraindicated for
+          myoclonic seizures in Dravet syndrome.
+        object:
+          disease_id: MONDO:0100079
+          disease_name: Epileptic Encephalopathy, Early Infantile, 6 (dravet Syndrome)
+          source_id: PMID:9596203
+          maxo_id: MAXO:0000208
+          maxo_name: sodium channel inhibitor therapy
+          hpo_id: HP:0032794
+          relation: contraindicated
+          evidence: TAS
+          extension_id: CHEBI:6367
+          extension_name: lamotrigine
+          comment: Seizures can worsen on withdrawing lamotrigine.
+          author: ORCID:0000-0002-1735-8178
+          last_updated: "2023-07-12"
+          created: "2023-07-12"
     attributes:
       disease_id:
-        description: Mondo identifier of the disease.
+        description: >-
+          The disease of the persons who receive the medical action, as a Mondo
+          identifier. It can be a single disease or a group, such as all subtypes of
+          Bardet-Biedl syndrome.
         range: MondoId
         required: true
+        annotations:
+          about: disease
+        examples:
+          - value: MONDO:0010200
+            description: Wilson disease
       disease_name:
-        description: Name of the disease.
+        description: >-
+          The name of the disease, for display. Use `disease_id` for joins.
         range: Label
         required: true
+        annotations:
+          about: disease
+        comments:
+          - >-
+            Names are not always the Mondo label, and their capitalisation differs
+            between rows.
+        examples:
+          - value: Wilson disease
       source_id:
-        description: Publication the annotation was taken from.
+        description: >-
+          The publication the annotation was taken from, as a PubMed identifier or
+          the address of a chapter in NCBI Bookshelf, such as a GeneReviews entry.
         range: MaxoaSource
         required: true
+        annotations:
+          about: provenance
+        examples:
+          - value: PMID:31113589
+            description: An article
+          - value: https://www.ncbi.nlm.nih.gov/books/NBK1345/
+            description: A chapter in NCBI Bookshelf
       maxo_id:
-        description: MAxO term for the medical action.
+        description: >-
+          The medical action, as a term of the Medical Action Ontology. MAxO has
+          terms for kinds of drugs but not for single drugs, these are in
+          `extension_id`.
         range: MaxoId
         required: true
+        annotations:
+          about: action
+        examples:
+          - value: MAXO:0001175
+            description: liver transplantation
+          - value: MAXO:0000208
+            description: sodium channel inhibitor therapy
       maxo_name:
-        description: Label of the MAxO term.
+        description: The label of the MAxO term in `maxo_id`.
         range: Label
         required: true
+        annotations:
+          about: action
+        examples:
+          - value: liver transplantation
       hpo_id:
-        description: HPO term for the phenotypic feature.
+        description: >-
+          The phenotypic feature that the action is aimed at, as an HPO term. The
+          root term Phenotypic abnormality (HP:0000118) means that the action is for
+          the disease as a whole and not for a single feature.
         range: HpoId
         required: true
+        annotations:
+          about: phenotype
+        comments:
+          - >-
+            Some released rows have the Mondo identifier of the disease here instead
+            of HP:0000118. The schema reports them.
+          - The file has no label for this term.
+        examples:
+          - value: HP:0000819
+            description: Diabetes mellitus
+          - value: HP:0000118
+            description: The disease as a whole
       relation:
-        description: How the medical action relates to the phenotypic feature.
+        description: >-
+          What the medical action does for the phenotypic feature in persons with
+          the disease.
         range: MaxoaRelationEnum
         required: true
+        annotations:
+          about: action
+        comments:
+          - >-
+            Some released rows have `unknown` or `no_observed_benefit`, which are not
+            defined in the MAxOA documentation. The schema reports them.
+        see_also:
+          - https://monarch-initiative.github.io/maxo-annotations/relations.html
+        examples:
+          - value: treats
+            description: Dietary intervention treats diabetes mellitus in Bardet-Biedl syndrome 1
+          - value: contraindicated
+            description: Lamotrigine should not be used in Dravet syndrome
       evidence:
-        description: Kind of evidence for the annotation.
+        description: >-
+          What kind of source the annotation is based on, a published study (`PCS`)
+          or a statement in a review (`TAS`).
         range: MaxoaEvidenceEnum
         required: true
+        annotations:
+          about: provenance
+        examples:
+          - value: PCS
+            description: From a published clinical study
       extension_id:
-        description: ChEBI term that specialises the medical action, e.g. the drug.
+        description: >-
+          The substance that makes the medical action specific, as a ChEBI term.
+          Mostly used for the drug, because MAxO only has terms for kinds of drugs.
+          Empty if the MAxO term says it all.
         range: ChebiId
+        annotations:
+          about: action
+        examples:
+          - value: CHEBI:6367
+            description: lamotrigine, with the action sodium channel inhibitor therapy
       extension_name:
-        description: Label of the extension term.
+        description: The label of the ChEBI term in `extension_id`.
+        annotations:
+          about: action
+        examples:
+          - value: lamotrigine
       comment:
-        description: Free text comment.
+        description: >-
+          Free text of the curator, such as the route of a drug or the exact
+          procedure. Do not parse it.
+        annotations:
+          about: detail
+        examples:
+          - value: reconstruction by a neurosurgeon
       other:
-        description: Additional notes.
+        description: Additional notes. So far it is empty in all released rows.
+        annotations:
+          about: detail
       author:
-        description: ORCID of the curator.
+        description: The curator who made the annotation, as an ORCID.
         range: OrcidCurie
         required: true
+        annotations:
+          about: provenance
+        examples:
+          - value: ORCID:0000-0002-0736-9199
       last_updated:
-        description: Date of the last change.
+        description: >-
+          The date of the last change to the annotation. Empty in rows without a
+          recorded change.
         range: IsoDate
+        annotations:
+          about: provenance
+        examples:
+          - value: "2023-07-12"
       created:
-        description: Date the annotation was created.
+        description: The date the annotation was made.
         range: IsoDate
         required: true
+        annotations:
+          about: provenance
+        comments:
+          - >-
+            Some released rows have dates like `7/20/24` (month, day, year). The schema
+            reports them.
+        examples:
+          - value: "2024-07-22"
 
 types:
   MaxoaSource:
@@ -113,4 +272,6 @@ enums:
       PCS:
         description: Published clinical study.
       TAS:
-        description: Traceable author statement.
+        description: >-
+          Traceable author statement, e.g. in a review that refers to the original
+          publication.

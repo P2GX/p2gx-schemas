@@ -1,0 +1,139 @@
+{# Written by scripts/profile_release.py #}
+{% set profile = {
+  "DiagnosticAnnotation": {
+    "release": "the version of 2025-05-31",
+    "rows": 21215,
+    "filled": {
+      "hpo_id": 21215,
+      "hpo_label": 21215,
+      "predicate_id": 21215,
+      "maxo_id": 21215,
+      "maxo_label": 21215,
+      "creator_id": 21215
+    },
+    "values": {
+      "predicate_id": {
+        "is_observable_through": 19152,
+        "is_prenatally_observable_through": 2063
+      }
+    }
+  },
+  "GeneToDiseaseAssociation": {
+    "release": "HPO v2026-12-09",
+    "rows": 15988,
+    "filled": {
+      "ncbi_gene_id": 15988,
+      "gene_symbol": 15988,
+      "association_type": 15988,
+      "disease_id": 15988,
+      "source": 15988
+    },
+    "values": {
+      "association_type": {
+        "UNKNOWN": 8423,
+        "MENDELIAN": 6990,
+        "POLYGENIC": 575
+      }
+    }
+  },
+  "GeneToPhenotypeAssociation": {
+    "release": "HPO v2026-12-09",
+    "rows": 333072,
+    "filled": {
+      "ncbi_gene_id": 333072,
+      "gene_symbol": 333072,
+      "hpo_id": 333072,
+      "hpo_name": 333072,
+      "frequency": 333072,
+      "disease_id": 333072
+    },
+    "values": {}
+  },
+  "PhenotypeAnnotation": {
+    "release": "HPO v2026-12-09",
+    "rows": 289954,
+    "filled": {
+      "database_id": 289954,
+      "disease_name": 289954,
+      "qualifier": 733,
+      "hpo_id": 289954,
+      "reference": 289954,
+      "evidence": 289954,
+      "onset": 3043,
+      "frequency": 226719,
+      "sex": 637,
+      "modifier": 1023,
+      "aspect": 289954,
+      "biocuration": 289954
+    },
+    "values": {
+      "qualifier": {
+        "NOT": 733
+      },
+      "evidence": {
+        "TAS": 136938,
+        "PCS": 122929,
+        "IEA": 30087
+      },
+      "sex": {
+        "MALE": 447,
+        "FEMALE": 190
+      },
+      "aspect": {
+        "P": 272066,
+        "I": 8999,
+        "C": 8681,
+        "H": 131,
+        "M": 77
+      }
+    }
+  },
+  "PhenotypeToGeneAssociation": {
+    "release": "HPO v2026-12-09",
+    "rows": 1103062,
+    "filled": {
+      "hpo_id": 1103062,
+      "hpo_name": 1103062,
+      "ncbi_gene_id": 1103062,
+      "gene_symbol": 1103062,
+      "disease_id": 1103062
+    },
+    "values": {}
+  },
+  "TreatmentAnnotation": {
+    "release": "MAxO v2026-12-30",
+    "rows": 976,
+    "filled": {
+      "disease_id": 976,
+      "disease_name": 976,
+      "source_id": 976,
+      "maxo_id": 976,
+      "maxo_name": 976,
+      "hpo_id": 976,
+      "relation": 976,
+      "evidence": 976,
+      "extension_id": 38,
+      "extension_name": 38,
+      "comment": 21,
+      "other": 0,
+      "author": 976,
+      "last_updated": 438,
+      "created": 976
+    },
+    "values": {
+      "relation": {
+        "treats": 805,
+        "prevents": 149,
+        "unknown": 10,
+        "lack of observed response": 6,
+        "contraindicated": 3,
+        "no_observed_benefit": 2,
+        "investigates": 1
+      },
+      "evidence": {
+        "PCS": 576,
+        "TAS": 400
+      }
+    }
+  }
+} %}

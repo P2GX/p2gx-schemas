@@ -1,0 +1,60 @@
+{#- The start page. docs/index.md includes the output, so links are relative to docs/. -#}
+{%- import "macros.jinja2" as m -%}
+{%- import "release_profile.jinja2" as release -%}
+# What is in the HPO and MAxO annotation files
+
+<p class="p2-subtitle">Six files, column by column, and a command that checks them.</p>
+
+Each row of the table is a released file, each cell has the columns of the file that describe a disease, a phenotype, a gene or a medical action. Select a column to read what it means.
+
+<table class="p2-matrix">
+<thead>
+<tr><th scope="col">File</th>
+{% for key, label in m.kinds.items() %}<th scope="col" class="p2-{{ key }}">{{ label }}</th>
+{% endfor %}</tr>
+</thead>
+<tbody>
+{% for group, group_label in [("hpoa", "HPO annotations (HPOA)"), ("maxoa", "MAxO annotations (MAxOA)")] -%}
+<tr class="p2-group"><th scope="colgroup" colspan="7">{{ group_label }}</th></tr>
+{% for c in schemaview.all_classes().values() if m.note(c, "command") == group -%}
+<tr>
+<th scope="row"><a href="elements/classes/{{ c.name }}/">{{ m.note(c, "file_name") }}</a><span>{{ c.title }}</span>{% if release.profile.get(c.name) %}<span>{{ "{:,}".format(release.profile[c.name].rows) }} rows</span>{% endif %}</th>
+{% for key, label in m.kinds.items() -%}
+<td class="p2-{{ key }}" data-label="{{ label }}">{% for s in schemaview.class_induced_slots(c.name) if m.kind(s) == key %}<a href="elements/classes/{{ c.name }}/#{{ s.name }}">{{ s.name }}</a>{% endfor %}</td>
+{% endfor -%}
+</tr>
+{% endfor -%}
+{% endfor -%}
+</tbody>
+</table>
+
+## Join the files
+
+- **Genes:** `ncbi_gene_id` is `NCBIGene:16` in genes_to_disease.txt and `16` in the other two gene files.
+- **Diseases:** the HPOA files use OMIM, Orphanet and DECIPHER identifiers, `database_id` in phenotype.hpoa and `disease_id` elsewhere. The treatment file uses Mondo identifiers, so you need the Mondo mappings to connect them.
+- **Phenotypes:** `hpo_id` has the same form in all files. Its label is `hpo_name` in the gene files and `hpo_label` in the diagnostic file. phenotype.hpoa and maxo-annotations.tsv have no label.
+
+## Check a file
+
+```bash
+pip install p2gx-schemas
+p2gx-schemas hpoa validate phenotype.hpoa
+```
+
+[Check your files](validate.md) explains the options and the output.
+
+## Value formats
+
+| Format | Values |
+| --- | --- |
+{% for t in gen.all_type_objects()|sort(attribute="name") if t.pattern -%}
+| [{{ t.name }}](elements/types/{{ t.name }}.md) | {{ t.description }} |
+{% endfor %}
+
+## Value lists
+
+| List | Values |
+| --- | --- |
+{% for e in schemaview.all_enums().values()|sort(attribute="name") -%}
+| [{{ e.name }}](elements/enums/{{ e.name }}.md) | {% for v in e.permissible_values %}`{{ v }}`{% if not loop.last %}, {% endif %}{% endfor %} |
+{% endfor %}

@@ -31,9 +31,13 @@ It checks the column names and their order, the number of cells per row, require
 ## Changing or adding a schema
 
 1. Edit the schema of the file type, or add `src/p2gx_schemas/schema/<group>_<type>.yaml` with one class for the rows. Attributes are listed in column order.
-2. For a new file type, import the schema in [p2gx_schemas.yaml](src/p2gx_schemas/schema/p2gx_schemas.yaml) and list it in `FILE_TYPES` in [validate.py](src/p2gx_schemas/validate.py).
+2. For a new file type, import the schema in [p2gx_schemas.yaml](src/p2gx_schemas/schema/p2gx_schemas.yaml) and list it in `FILE_TYPES` in [validate.py](src/p2gx_schemas/validate.py) and in `nav` in [mkdocs.yml](mkdocs.yml).
 3. Add valid and invalid examples, see [tests/data](tests/data/README.md).
-4. Run `just test` and `just lint`.
+4. Run `just gen-project`, `just test` and `just lint`.
+
+## Documentation
+
+The [documentation](https://p2gx.github.io/p2gx-schemas/) explains every column. It is made from the schemas with the templates in [docs/templates-linkml](docs/templates-linkml), so change a description in the schema and not on the page. `just testdoc` builds the pages and shows them on a local server.
 
 ## Releasing
 

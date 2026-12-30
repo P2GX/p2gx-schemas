@@ -25,96 +25,347 @@ annotations:
 
 classes:
   PhenotypeAnnotation:
+    title: Disease to phenotype annotations
     description: >-
-      A phenotypic feature, mode of inheritance or course that is present, or
-      explicitly absent, in persons with a disease.
+      The main annotation file of the HPO project. Each row says that a
+      phenotypic feature, a mode of inheritance or a clinical course is present,
+      or explicitly absent, in persons with a disease, and gives the source for
+      it. The three gene files are derived from this one.
+    annotations:
+      file_name: phenotype.hpoa
+      command: hpoa
+      file_type: phenotype
+      header_class: PhenotypeFileHeader
+      download: https://github.com/obophenotype/human-phenotype-ontology/releases/latest/download/phenotype.hpoa
+    comments:
+      - >-
+        Filter out rows with `NOT` in `qualifier` and rows with a frequency of 0,
+        such as `0/19`, before you treat a row as "the disease has this feature".
+      - >-
+        Not every row is a phenotypic feature. Keep only `aspect` `P` for
+        phenotype similarity; the other rows are inheritance, clinical course,
+        modifiers and past medical history.
+      - >-
+        A disease can have several rows for the same HPO term, one per
+        publication, each with its own frequency.
+      - >-
+        OMIM, Orphanet and DECIPHER entries for the same disease are separate
+        diseases here. The file has no mapping between them.
+      - >-
+        The HPO documentation asks you to contact OMIM before you reuse rows with
+        the evidence code `IEA` in other software products.
+    see_also:
+      - https://obophenotype.github.io/human-phenotype-ontology/annotations/phenotype_hpoa/
+      - https://obophenotype.github.io/human-phenotype-ontology/annotations/creation/
+    examples:
+      - description: >-
+          Rectovaginal fistula with onset in infancy, seen in the one female
+          examined in PMID:19890111.
+        object:
+          database_id: OMIM:612567
+          disease_name: Inflammatory bowel disease 25, early onset, autosomal recessive
+          hpo_id: HP:0000143
+          reference:
+            - PMID:19890111
+          evidence: PCS
+          onset: HP:0003593
+          frequency: 1/1
+          sex: FEMALE
+          aspect: P
+          biocuration:
+            - HPO:probinson[2013-03-12]
+            - HPO:probinson[2020-11-01]
     attributes:
       database_id:
-        description: Disease the annotation is about.
+        description: >-
+          The disease the row is about, as an identifier of the database that
+          defines it: OMIM, Orphanet (prefix `ORPHA`) or DECIPHER. The prefix also
+          tells you who made the annotation. `OMIM` and `DECIPHER` rows are curated
+          by the HPO team, `ORPHA` rows come from Orphanet.
         range: RareDiseaseId
         required: true
+        annotations:
+          about: disease
+        comments:
+          - >-
+            The HPO documentation also mentions the prefixes `MIM` and `MONDO`. They
+            are not used in the released file.
+        examples:
+          - value: OMIM:154700
+            description: Marfan syndrome in OMIM
+          - value: ORPHA:79414
+            description: Woolly hair nevus in Orphanet
+          - value: DECIPHER:16
+            description: 22q11 deletion syndrome in DECIPHER
       disease_name:
-        description: Name of the disease in its source database.
+        description: >-
+          The name of the disease in the database that `database_id` comes from.
+          Use it for display and `database_id` for joins.
         range: Label
         required: true
+        annotations:
+          about: disease
+        comments:
+          - >-
+            Some names end with a space, and a few identifiers occur with more than
+            one spelling of the name. Trim the name before you compare it.
+        examples:
+          - value: Marfan syndrome
+          - value: 22q11 deletion syndrome (Velocardiofacial / DiGeorge syndrome)
       qualifier:
         description: >-
-          NOT if the disease is not characterised by the HPO term. The HPO
-          documentation plans to replace it by precise frequencies (e.g. 0/19).
+          `NOT` if persons with the disease do not have the feature in `hpo_id`,
+          otherwise empty. An empty cell means that the row is a normal, positive
+          annotation.
         range: QualifierEnum
+        annotations:
+          about: detail
+        comments:
+          - >-
+            Only Orphanet rows use `NOT`. The HPO team records absence as a
+            frequency of 0, for example `0/19`, because it keeps the size of the
+            cohort. To find all negative annotations, check both columns.
+          - >-
+            The HPO project plans to replace this column by such frequencies.
+        see_also:
+          - https://obophenotype.github.io/human-phenotype-ontology/annotations/normal/
+        examples:
+          - value: NOT
+            description: The feature is not part of the disease
       hpo_id:
-        description: HPO term the disease is annotated with.
+        description: >-
+          The HPO term that describes the feature, inheritance, course, modifier
+          or history. The column `aspect` says which of these it is. The file has
+          no term label, look it up in the HPO release named in the `hpo-version`
+          line.
         range: HpoId
         required: true
+        annotations:
+          about: phenotype
+        comments:
+          - >-
+            Rows give the most specific term that the source supports. A disease
+            annotated with a term also has all ancestors of the term, unless the
+            row is negated.
+        examples:
+          - value: HP:0001166
+            description: Arachnodactyly
+          - value: HP:0000006
+            description: Autosomal dominant inheritance
+          - value: HP:0003593
+            description: Infantile onset, here the onset of the disease
       reference:
-        description: Sources of the annotation, separated by semicolons.
+        description: >-
+          Where the information was taken from. Usually a publication
+          (`PMID`), or the disease entry itself in OMIM, Orphanet or DECIPHER. A few
+          rows cite a book or a web address. Several sources are separated by
+          semicolons.
         range: AnnotationReference
         required: true
         multivalued: true
+        annotations:
+          about: provenance
+        comments:
+          - >-
+            If `reference` is the same as `database_id`, the information comes from
+            the entry in the disease database and not from a study.
+        examples:
+          - value: PMID:19890111
+            description: A publication
+          - value: PMID:21519361;PMID:19890111
+            description: Two publications
+          - value: OMIM:607155
+            description: The OMIM entry of the disease
+          - value: ISBN-10:0-19-262896-8
+            description: A book
       evidence:
-        description: Kind of evidence for the annotation.
+        description: >-
+          What kind of source the annotation is based on: text mining (`IEA`), a
+          statement in a database or review (`TAS`), or a published study (`PCS`).
+          Use it to restrict an analysis to annotations from the literature.
         range: HpoaEvidenceEnum
         required: true
+        annotations:
+          about: provenance
+        comments:
+          - All Orphanet rows are `TAS`.
+        see_also:
+          - https://obophenotype.github.io/human-phenotype-ontology/annotations/creation/
+        examples:
+          - value: PCS
+            description: From a published clinical study
       onset:
-        description: Onset of the feature, a term below Onset (HP:0003674).
+        description: >-
+          The age at which the feature in `hpo_id` appears, as a term below Onset
+          (HP:0003674). Empty if the onset is not known, which is the case for
+          almost all rows.
         range: HpoId
+        annotations:
+          about: detail
+        comments:
+          - >-
+            This is the onset of the feature. The onset of the disease as a whole is
+            a row of its own, with the onset term in `hpo_id` and `aspect` `C`.
+          - The schema checks that the value is an HPO identifier, not that it is an onset term.
+        examples:
+          - value: HP:0003577
+            description: Congenital onset
+          - value: HP:0003593
+            description: Infantile onset
+          - value: HP:0011463
+            description: Childhood onset
       frequency:
-        description: How often the feature occurs in persons with the disease.
+        description: >-
+          How many of the persons with the disease have the feature. There are
+          three notations: a count of affected and examined persons (`7/13`), an
+          HPO frequency term that stands for a range, or a percentage. An empty
+          cell means that the frequency is not known.
         range: PhenotypeFrequency
+        annotations:
+          about: detail
+        comments:
+          - >-
+            Counts come from the study in `reference`. In `7/13`, 7 of 13 examined
+            persons had the feature, and it was ruled out in the other 6. To combine
+            studies, add up the numerators and the denominators.
+          - Orphanet rows always use frequency terms.
+          - >-
+            The HPO project is phasing out percentages, so do not write new ones.
+        see_also:
+          - https://obophenotype.github.io/human-phenotype-ontology/annotations/frequency/
+        examples:
+          - value: 7/13
+            description: 7 of 13 examined persons
+          - value: 0/19
+            description: Looked for in 19 persons and found in none
+          - value: HP:0040282
+            description: Frequent, 30 to 79% of persons
+          - value: 25%
+            description: 25% of persons, without the size of the cohort
       sex:
-        description: Sex the annotation is limited to.
+        description: >-
+          Filled if the row applies to one sex only, for example because the
+          feature affects an organ of that sex. It is the phenotypic sex, not the
+          chromosomal sex. Empty means that the row is not limited to a sex.
         range: AnnotationSexEnum
+        annotations:
+          about: detail
+        examples:
+          - value: FEMALE
+            description: A rectovaginal fistula in females
       modifier:
         description: >-
-          Terms below Clinical modifier (HP:0012823), separated by semicolons.
+          Terms that describe the feature further, such as its severity, laterality
+          or triggers. They are terms below Clinical modifier (HP:0012823),
+          separated by semicolons.
         range: HpoId
         multivalued: true
+        annotations:
+          about: detail
+        comments:
+          - The schema checks that the values are HPO identifiers, not that they are modifiers.
+        examples:
+          - value: HP:0012825
+            description: Mild
+          - value: HP:0012828
+            description: Severe
+          - value: HP:0031796;HP:0025206
+            description: Recurrent, and triggered by cold
       aspect:
-        description: Branch of HPO that hpo_id is in.
+        description: >-
+          The branch of HPO that the term in `hpo_id` belongs to, as one letter.
+          Most analyses use only `P`, the phenotypic abnormalities.
         range: AspectEnum
         required: true
+        annotations:
+          about: phenotype
+        examples:
+          - value: P
+            description: A phenotypic abnormality
       biocuration:
         description: >-
-          Who made and revised the annotation, and when. The first entry is the
-          creation, later entries are separated by semicolons.
+          Who made the annotation and when, followed by later revisions. Each
+          entry is a curator and a date in square brackets, entries are separated
+          by semicolons. The first entry is the creation of the annotation.
         range: BiocurationEntry
         required: true
         multivalued: true
+        annotations:
+          about: provenance
+        comments:
+          - >-
+            Curators are given by ORCID in newer rows and by a short name after
+            `HPO:` in older ones, so the same person can occur in both forms.
+          - >-
+            Orphanet rows all have the entry `ORPHA:orphadata` with the release
+            date, not the date of the annotation.
+          - >-
+            Entries are not always in order of time. Sort them if you need the
+            latest date.
+        examples:
+          - value: HPO:probinson[2021-06-21]
+            description: Created on 21 June 2021 and not revised
+          - value: HPO:probinson[2013-03-12];HPO:probinson[2020-11-01]
+            description: Created in 2013 and revised in 2020
+          - value: ORCID:0000-0002-0736-9199[2026-01-13]
+            description: A curator given by ORCID
 
   PhenotypeFileHeader:
+    title: Lines at the top of phenotype.hpoa
     description: >-
       The "#key: value" lines at the top of phenotype.hpoa. A hyphen in a key is
       an underscore here (hpo-version is hpo_version).
     attributes:
       description:
-        description: What the file contains, with the number of diseases per source.
+        description: What the file contains, with the number of diseases per database.
         range: Label
         required: true
+        annotations:
+          about: provenance
+        examples:
+          - value: '"HPO annotations for rare diseases [8495: OMIM; 47: DECIPHER; 4357 ORPHANET]"'
       version:
-        description: Release date of the file.
+        description: Release date of the file. Cite it when you publish results.
         range: IsoDate
         required: true
+        annotations:
+          about: provenance
+        examples:
+          - value: "2026-12-09"
       tracker:
-        description: Issue tracker for the annotations.
+        description: Where to report errors in the annotations.
         required: true
         pattern: "^https?://\\S+$"
+        annotations:
+          about: provenance
+        examples:
+          - value: https://github.com/obophenotype/human-phenotype-ontology/issues
       hpo_version:
-        description: Versioned PURL of the HPO release the file was built with.
+        description: >-
+          Address of the HPO release the file was built with. Use this release to
+          look up labels and ancestors, so that all terms are found.
         required: true
         pattern: "^http://purl\\.obolibrary\\.org/obo/hp/releases/\\d{4}-\\d{2}-\\d{2}/hp\\.(json|owl|obo)$"
+        annotations:
+          about: provenance
+        examples:
+          - value: http://purl.obolibrary.org/obo/hp/releases/2026-12-09/hp.json
 
 types:
   AnnotationReference:
     typeof: string
     description: >-
-      PubMed, OMIM, Orphanet or DECIPHER identifier, ISBN or web address.
+      A publication (PMID), an entry in OMIM, Orphanet or DECIPHER, a book
+      (ISBN) or a web address.
     pattern: "^(PMID:\\d+|OMIM:\\d{6}|ORPHA:\\d+|DECIPHER:\\d+|ISBN(-1[03])?:[\\d-]+X?|https?://\\S+)$"
   PhenotypeFrequency:
     typeof: string
     description: >-
-      A term below Frequency (HP:0040279), a count of affected persons in a
-      cohort (7/13) or a percentage (17%). The HPO documentation plans to
-      disallow percentages.
+      A count of affected and examined persons (7/13), a term below Frequency
+      (HP:0040279) or a percentage (17%). The terms are HP:0040280 Obligate
+      (100%), HP:0040281 Very frequent (80 to 99%), HP:0040282 Frequent (30 to
+      79%), HP:0040283 Occasional (5 to 29%), HP:0040284 Very rare (1 to 4%) and
+      HP:0040285 Excluded (0%).
     pattern: "^(HP:004028[0-5]|\\d+/[1-9]\\d*|\\d+(\\.\\d+)?%)$"
   BiocurationEntry:
     typeof: string
@@ -128,42 +379,44 @@ enums:
     description: Negation of an annotation.
     permissible_values:
       NOT:
-        description: The disease is not characterised by the HPO term.
+        description: Persons with the disease do not have the feature.
   HpoaEvidenceEnum:
     description: Evidence codes used by the HPO project.
     permissible_values:
       IEA:
         description: >-
-          Inferred from electronic annotation, by parsing the clinical features
-          sections of OMIM.
+          Inferred from electronic annotation: text mining of the clinical
+          descriptions in OMIM, used until about 2018.
       PCS:
-        description: Published clinical study, normally with a PubMed identifier.
+        description: >-
+          Published clinical study: curated from an article, normally with a
+          PubMed identifier in `reference`.
       TAS:
         description: >-
-          Traceable author statement, e.g. a review or a disease entry in OMIM or
-          Orphanet that points to the original publication.
+          Traceable author statement: taken from a review or a disease entry in
+          OMIM or Orphanet that refers to the original publication.
   AnnotationSexEnum:
     description: Sexes an annotation can be limited to.
     permissible_values:
       MALE:
-        description: The annotation is limited to males.
+        description: The row applies to males only.
       FEMALE:
-        description: The annotation is limited to females.
+        description: The row applies to females only.
   AspectEnum:
     description: The HPO branch an annotation term is in.
     permissible_values:
       P:
-        description: Phenotypic abnormality.
+        description: Phenotypic abnormality, e.g. Seizure.
         meaning: HP:0000118
       I:
-        description: Mode of inheritance.
+        description: Mode of inheritance, e.g. Autosomal recessive inheritance.
         meaning: HP:0000005
       C:
-        description: Clinical course.
+        description: Clinical course, e.g. the onset of the disease or its mortality.
         meaning: HP:0031797
       M:
-        description: Clinical modifier.
+        description: Clinical modifier, e.g. Variable expressivity.
         meaning: HP:0012823
       H:
-        description: Past medical history.
+        description: Past medical history, e.g. Maternal diabetes.
         meaning: HP:0032443

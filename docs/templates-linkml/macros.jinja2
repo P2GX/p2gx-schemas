@@ -1,0 +1,99 @@
+{# Shared by the class, enum, type and index templates. #}
+
+{% set kinds = {
+  "disease": "Disease",
+  "phenotype": "Phenotype",
+  "gene": "Gene",
+  "action": "Medical action",
+  "detail": "Details",
+  "provenance": "Source and curation"
+} %}
+
+{% macro kind(slot) -%}
+{{ slot.annotations["about"].value if slot.annotations and "about" in slot.annotations else "detail" }}
+{%- endmacro %}
+
+{% macro note(element, name) -%}
+{{ element.annotations[name].value if element.annotations and name in element.annotations else "" }}
+{%- endmacro %}
+
+{% macro share(part, total) -%}
+{%- set percent = 100 * part / total -%}
+{%- if part == total -%}100%
+{%- elif percent > 99.9 -%}over 99.9%
+{%- elif percent < 0.1 and part > 0 -%}under 0.1%
+{%- else -%}{{ "%.1f"|format(percent) }}%
+{%- endif -%}
+{%- endmacro %}
+
+{# The columns whose values have a given type or enum, as a table. #}
+{% macro used_in(schemaview, name) %}
+| File | Column |
+| --- | --- |
+{% for c in schemaview.all_classes().values() if note(c, "file_name") -%}
+{% for s in schemaview.class_induced_slots(c.name) if s.range == name -%}
+| {{ note(c, "file_name") }} | [`{{ s.name }}`](../classes/{{ c.name }}.md#{{ s.name }}) |
+{% endfor -%}
+{% endfor %}
+{% endmacro %}
+
+{# One column of a file, or one line at the top of it. #}
+{% macro column(schemaview, slot, number, counts, prefix="", label="") %}
+{% set enum = schemaview.get_enum(slot.range) if slot.range in schemaview.all_enums() else none %}
+{% set type = schemaview.get_type(slot.range) if slot.range in schemaview.all_types() else none %}
+{% set pattern = slot.pattern or (type.pattern if type else none) %}
+<section class="p2-column p2-{{ kind(slot) }}"{% if number %} data-number="{{ number }}"{% endif %} markdown="1">
+
+### {{ label or slot.name }} { #{{ prefix }}{{ slot.name }} }
+
+<ul class="p2-facts">
+<li class="p2-kind">{{ kinds[kind(slot)] }}</li>
+<li>{{ "Required" if slot.required else "Can be empty" }}</li>
+{% if slot.multivalued %}<li>Several values, separated by semicolons</li>{% endif %}
+{% if counts and not slot.required %}<li>Filled in {{ share(counts.filled[slot.name], counts.rows) }} of rows</li>{% endif %}
+</ul>
+
+{{ slot.description }}
+
+{% if enum %}
+| Value | Meaning |{% if counts %} Share of rows |{% endif %}
+| --- | --- |{% if counts %} ---: |{% endif %}
+{% for pv in enum.permissible_values.values() -%}
+| `{{ pv.text }}` | {{ pv.description or "" }}{% if pv.meaning %} [{{ pv.meaning }}]({{ schemaview.expand_curie(pv.meaning) }}){% endif %} |{% if counts %} {{ share(counts["values"][slot.name].get(pv.text, 0), counts.rows) }} |{% endif %}
+{% endfor %}
+{% elif slot.examples %}
+| Example | Meaning |
+| --- | --- |
+{% for e in slot.examples -%}
+| `{{ e.value }}` | {{ e.description or "" }} |
+{% endfor %}
+{% endif %}
+
+{% if slot.comments %}
+<div class="p2-notes" markdown="1">
+{% for c in slot.comments %}
+{{ "- " if slot.comments|length > 1 }}{{ c }}
+{% endfor %}
+</div>
+{% endif %}
+
+{% if pattern or slot.see_also %}
+<details class="p2-format" markdown="1">
+<summary>Format{% if slot.see_also %} and links{% endif %}</summary>
+
+{% if type and type.pattern %}[{{ type.name }}](../types/{{ type.name }}.md): {{ type.description }}{% endif %}
+
+{% if pattern %}
+```text
+{{ pattern }}
+```
+{% endif %}
+
+{% for u in slot.see_also %}
+- <{{ u }}>
+{% endfor %}
+</details>
+{% endif %}
+
+</section>
+{% endmacro %}

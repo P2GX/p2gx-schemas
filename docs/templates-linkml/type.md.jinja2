@@ -1,0 +1,20 @@
+{%- import "macros.jinja2" as m -%}
+---
+title: {{ element.name }}
+---
+
+# {{ element.name }}
+
+{{ element.description }}
+
+{% if element.pattern %}
+Values match this regular expression:
+
+```text
+{{ element.pattern }}
+```
+{% endif %}
+
+## Used in
+
+{{ m.used_in(schemaview, element.name) }}
