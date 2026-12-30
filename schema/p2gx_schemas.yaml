@@ -30,7 +30,8 @@ types:
   AnnotationReference:
     name: AnnotationReference
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/AnnotationReference
-    description: PubMed, OMIM, Orphanet or DECIPHER identifier, ISBN or web address.
+    description: A publication (PMID), an entry in OMIM, Orphanet or DECIPHER, a book
+      (ISBN) or a web address.
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype
     typeof: string
     base: str
@@ -39,9 +40,11 @@ types:
   PhenotypeFrequency:
     name: PhenotypeFrequency
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/PhenotypeFrequency
-    description: A term below Frequency (HP:0040279), a count of affected persons
-      in a cohort (7/13) or a percentage (17%). The HPO documentation plans to disallow
-      percentages.
+    description: A count of affected and examined persons (7/13), a term below Frequency
+      (HP:0040279) or a percentage (17%). The terms are HP:0040280 Obligate (100%),
+      HP:0040281 Very frequent (80 to 99%), HP:0040282 Frequent (30 to 79%), HP:0040283
+      Occasional (5 to 29%), HP:0040284 Very rare (1 to 4%) and HP:0040285 Excluded
+      (0%).
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype
     typeof: string
     base: str
@@ -59,8 +62,11 @@ types:
   GeneToPhenotypeFrequency:
     name: GeneToPhenotypeFrequency
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/GeneToPhenotypeFrequency
-    description: A term below Frequency (HP:0040279), a count (15/15), a percentage
-      (17%), or "-" if the frequency is not known.
+    description: A count of affected and examined persons (15/15), a term below Frequency
+      (HP:0040279), a percentage (17%), or "-" if the frequency is not known. The
+      terms are HP:0040280 Obligate (100%), HP:0040281 Very frequent (80 to 99%),
+      HP:0040282 Frequent (30 to 79%), HP:0040283 Occasional (5 to 29%), HP:0040284
+      Very rare (1 to 4%) and HP:0040285 Excluded (0%).
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_genes_to_phenotype
     typeof: string
     base: str
@@ -87,7 +93,7 @@ types:
   HpoId:
     name: HpoId
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/HpoId
-    description: Identifier of an HPO term.
+    description: Identifier of a term in the Human Phenotype Ontology, e.g. HP:0001166.
     from_schema: https://w3id.org/P2GX/p2gx-schemas/p2gx_core
     typeof: string
     base: str
@@ -96,7 +102,7 @@ types:
   MaxoId:
     name: MaxoId
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/MaxoId
-    description: Identifier of a MAxO term.
+    description: Identifier of a term in the Medical Action Ontology, e.g. MAXO:0001175.
     from_schema: https://w3id.org/P2GX/p2gx-schemas/p2gx_core
     typeof: string
     base: str
@@ -105,7 +111,7 @@ types:
   MondoId:
     name: MondoId
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/MondoId
-    description: Identifier of a Mondo disease.
+    description: Identifier of a disease in Mondo, e.g. MONDO:0010200.
     from_schema: https://w3id.org/P2GX/p2gx-schemas/p2gx_core
     typeof: string
     base: str
@@ -114,7 +120,7 @@ types:
   ChebiId:
     name: ChebiId
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/ChebiId
-    description: Identifier of a ChEBI chemical entity.
+    description: Identifier of a substance in ChEBI, e.g. CHEBI:6367.
     from_schema: https://w3id.org/P2GX/p2gx-schemas/p2gx_core
     typeof: string
     base: str
@@ -123,7 +129,8 @@ types:
   RareDiseaseId:
     name: RareDiseaseId
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/RareDiseaseId
-    description: Identifier of a disease in OMIM, Orphanet or DECIPHER.
+    description: Identifier of a disease in OMIM (OMIM:154700), Orphanet (ORPHA:79414)
+      or DECIPHER (DECIPHER:16).
     from_schema: https://w3id.org/P2GX/p2gx-schemas/p2gx_core
     typeof: string
     base: str
@@ -150,7 +157,7 @@ types:
   GeneSymbol:
     name: GeneSymbol
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/GeneSymbol
-    description: Gene symbol, or "-" if NCBI Gene has none.
+    description: Gene symbol, or "-" if no symbol was found.
     from_schema: https://w3id.org/P2GX/p2gx-schemas/p2gx_core
     typeof: string
     base: str
@@ -159,7 +166,7 @@ types:
   OrcidCurie:
     name: OrcidCurie
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/OrcidCurie
-    description: ORCID of a person, with the ORCID prefix.
+    description: ORCID of a person with the prefix, e.g. ORCID:0000-0002-0736-9199.
     from_schema: https://w3id.org/P2GX/p2gx-schemas/p2gx_core
     typeof: string
     base: str
@@ -451,7 +458,7 @@ enums:
     permissible_values:
       NOT:
         text: NOT
-        description: The disease is not characterised by the HPO term.
+        description: Persons with the disease do not have the feature.
   HpoaEvidenceEnum:
     name: HpoaEvidenceEnum
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/HpoaEvidenceEnum
@@ -460,15 +467,16 @@ enums:
     permissible_values:
       IEA:
         text: IEA
-        description: Inferred from electronic annotation, by parsing the clinical
-          features sections of OMIM.
+        description: 'Inferred from electronic annotation: text mining of the clinical
+          descriptions in OMIM, used until about 2018.'
       PCS:
         text: PCS
-        description: Published clinical study, normally with a PubMed identifier.
+        description: 'Published clinical study: curated from an article, normally
+          with a PubMed identifier in `reference`.'
       TAS:
         text: TAS
-        description: Traceable author statement, e.g. a review or a disease entry
-          in OMIM or Orphanet that points to the original publication.
+        description: 'Traceable author statement: taken from a review or a disease
+          entry in OMIM or Orphanet that refers to the original publication.'
   AnnotationSexEnum:
     name: AnnotationSexEnum
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/AnnotationSexEnum
@@ -477,10 +485,10 @@ enums:
     permissible_values:
       MALE:
         text: MALE
-        description: The annotation is limited to males.
+        description: The row applies to males only.
       FEMALE:
         text: FEMALE
-        description: The annotation is limited to females.
+        description: The row applies to females only.
   AspectEnum:
     name: AspectEnum
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/AspectEnum
@@ -489,37 +497,45 @@ enums:
     permissible_values:
       P:
         text: P
-        description: Phenotypic abnormality.
+        description: Phenotypic abnormality, e.g. Seizure.
         meaning: HP:0000118
       I:
         text: I
-        description: Mode of inheritance.
+        description: Mode of inheritance, e.g. Autosomal recessive inheritance.
         meaning: HP:0000005
       C:
         text: C
-        description: Clinical course.
+        description: Clinical course, e.g. the onset of the disease or its mortality.
         meaning: HP:0031797
       M:
         text: M
-        description: Clinical modifier.
+        description: Clinical modifier, e.g. Variable expressivity.
         meaning: HP:0012823
       H:
         text: H
-        description: Past medical history.
+        description: Past medical history, e.g. Maternal diabetes.
         meaning: HP:0032443
   GeneDiseaseAssociationTypeEnum:
     name: GeneDiseaseAssociationTypeEnum
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/GeneDiseaseAssociationTypeEnum
     description: Kinds of association in genes_to_disease.txt. The HPO documentation
-      lists the values without defining them.
+      lists the values without defining them. The descriptions here follow the code
+      that writes the file.
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_genes_to_disease
     permissible_values:
       MENDELIAN:
         text: MENDELIAN
+        description: An OMIM disease that NCBI links to the gene without calling the
+          link a susceptibility.
       POLYGENIC:
         text: POLYGENIC
+        description: 'An OMIM disease that NCBI links to the gene with the comment
+          "susceptibility": variants raise the risk but do not cause the disease on
+          their own.'
       UNKNOWN:
         text: UNKNOWN
+        description: An Orphanet disease. The kind of association is not taken over
+          from Orphanet.
   MaxoaRelationEnum:
     name: MaxoaRelationEnum
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/MaxoaRelationEnum
@@ -557,7 +573,8 @@ enums:
         description: Published clinical study.
       TAS:
         text: TAS
-        description: Traceable author statement.
+        description: Traceable author statement, e.g. in a review that refers to the
+          original publication.
   DiagnosticPredicateEnum:
     name: DiagnosticPredicateEnum
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/DiagnosticPredicateEnum
@@ -574,7 +591,24 @@ enums:
 slots:
   phenotypeAnnotation__database_id:
     name: phenotypeAnnotation__database_id
-    description: Disease the annotation is about.
+    annotations:
+      about:
+        tag: about
+        value: disease
+    description: 'The disease the row is about, as an identifier of the database that
+      defines it: OMIM, Orphanet (prefix `ORPHA`) or DECIPHER. The prefix also tells
+      you who made the annotation. `OMIM` and `DECIPHER` rows are curated by the HPO
+      team, `ORPHA` rows come from Orphanet.'
+    comments:
+    - The HPO documentation also mentions the prefixes `MIM` and `MONDO`. They are
+      not used in the released file.
+    examples:
+    - value: OMIM:154700
+      description: Marfan syndrome in OMIM
+    - value: ORPHA:79414
+      description: Woolly hair nevus in Orphanet
+    - value: DECIPHER:16
+      description: 22q11 deletion syndrome in DECIPHER
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype
     slot_uri: p2gx:database_id
     alias: database_id
@@ -585,7 +619,18 @@ slots:
     required: true
   phenotypeAnnotation__disease_name:
     name: phenotypeAnnotation__disease_name
-    description: Name of the disease in its source database.
+    annotations:
+      about:
+        tag: about
+        value: disease
+    description: The name of the disease in the database that `database_id` comes
+      from. Use it for display and `database_id` for joins.
+    comments:
+    - Some names end with a space, and a few identifiers occur with more than one
+      spelling of the name. Trim the name before you compare it.
+    examples:
+    - value: Marfan syndrome
+    - value: 22q11 deletion syndrome (Velocardiofacial / DiGeorge syndrome)
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype
     slot_uri: p2gx:disease_name
     alias: disease_name
@@ -596,9 +641,23 @@ slots:
     required: true
   phenotypeAnnotation__qualifier:
     name: phenotypeAnnotation__qualifier
-    description: NOT if the disease is not characterised by the HPO term. The HPO
-      documentation plans to replace it by precise frequencies (e.g. 0/19).
+    annotations:
+      about:
+        tag: about
+        value: detail
+    description: '`NOT` if persons with the disease do not have the feature in `hpo_id`,
+      otherwise empty. An empty cell means that the row is a normal, positive annotation.'
+    comments:
+    - Only Orphanet rows use `NOT`. The HPO team records absence as a frequency of
+      0, for example `0/19`, because it keeps the size of the cohort. To find all
+      negative annotations, check both columns.
+    - The HPO project plans to replace this column by such frequencies.
+    examples:
+    - value: NOT
+      description: The feature is not part of the disease
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype
+    see_also:
+    - https://obophenotype.github.io/human-phenotype-ontology/annotations/normal/
     slot_uri: p2gx:qualifier
     alias: qualifier
     owner: PhenotypeAnnotation
@@ -607,7 +666,23 @@ slots:
     range: QualifierEnum
   phenotypeAnnotation__hpo_id:
     name: phenotypeAnnotation__hpo_id
-    description: HPO term the disease is annotated with.
+    annotations:
+      about:
+        tag: about
+        value: phenotype
+    description: The HPO term that describes the feature, inheritance, course, modifier
+      or history. The column `aspect` says which of these it is. The file has no term
+      label, look it up in the HPO release named in the `hpo-version` line.
+    comments:
+    - Rows give the most specific term that the source supports. A disease annotated
+      with a term also has all ancestors of the term, unless the row is negated.
+    examples:
+    - value: HP:0001166
+      description: Arachnodactyly
+    - value: HP:0000006
+      description: Autosomal dominant inheritance
+    - value: HP:0003593
+      description: Infantile onset, here the onset of the disease
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype
     slot_uri: p2gx:hpo_id
     alias: hpo_id
@@ -618,7 +693,25 @@ slots:
     required: true
   phenotypeAnnotation__reference:
     name: phenotypeAnnotation__reference
-    description: Sources of the annotation, separated by semicolons.
+    annotations:
+      about:
+        tag: about
+        value: provenance
+    description: Where the information was taken from. Usually a publication (`PMID`),
+      or the disease entry itself in OMIM, Orphanet or DECIPHER. A few rows cite a
+      book or a web address. Several sources are separated by semicolons.
+    comments:
+    - If `reference` is the same as `database_id`, the information comes from the
+      entry in the disease database and not from a study.
+    examples:
+    - value: PMID:19890111
+      description: A publication
+    - value: PMID:21519361;PMID:19890111
+      description: Two publications
+    - value: OMIM:607155
+      description: The OMIM entry of the disease
+    - value: ISBN-10:0-19-262896-8
+      description: A book
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype
     slot_uri: p2gx:reference
     alias: reference
@@ -630,8 +723,21 @@ slots:
     multivalued: true
   phenotypeAnnotation__evidence:
     name: phenotypeAnnotation__evidence
-    description: Kind of evidence for the annotation.
+    annotations:
+      about:
+        tag: about
+        value: provenance
+    description: 'What kind of source the annotation is based on: text mining (`IEA`),
+      a statement in a database or review (`TAS`), or a published study (`PCS`). Use
+      it to restrict an analysis to annotations from the literature.'
+    comments:
+    - All Orphanet rows are `TAS`.
+    examples:
+    - value: PCS
+      description: From a published clinical study
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype
+    see_also:
+    - https://obophenotype.github.io/human-phenotype-ontology/annotations/creation/
     slot_uri: p2gx:evidence
     alias: evidence
     owner: PhenotypeAnnotation
@@ -641,7 +747,25 @@ slots:
     required: true
   phenotypeAnnotation__onset:
     name: phenotypeAnnotation__onset
-    description: Onset of the feature, a term below Onset (HP:0003674).
+    annotations:
+      about:
+        tag: about
+        value: detail
+    description: The age at which the feature in `hpo_id` appears, as a term below
+      Onset (HP:0003674). Empty if the onset is not known, which is the case for almost
+      all rows.
+    comments:
+    - This is the onset of the feature. The onset of the disease as a whole is a row
+      of its own, with the onset term in `hpo_id` and `aspect` `C`.
+    - The schema checks that the value is an HPO identifier, not that it is an onset
+      term.
+    examples:
+    - value: HP:0003577
+      description: Congenital onset
+    - value: HP:0003593
+      description: Infantile onset
+    - value: HP:0011463
+      description: Childhood onset
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype
     slot_uri: p2gx:onset
     alias: onset
@@ -651,8 +775,32 @@ slots:
     range: HpoId
   phenotypeAnnotation__frequency:
     name: phenotypeAnnotation__frequency
-    description: How often the feature occurs in persons with the disease.
+    annotations:
+      about:
+        tag: about
+        value: detail
+    description: 'How many of the persons with the disease have the feature. There
+      are three notations: a count of affected and examined persons (`7/13`), an HPO
+      frequency term that stands for a range, or a percentage. An empty cell means
+      that the frequency is not known.'
+    comments:
+    - Counts come from the study in `reference`. In `7/13`, 7 of 13 examined persons
+      had the feature, and it was ruled out in the other 6. To combine studies, add
+      up the numerators and the denominators.
+    - Orphanet rows always use frequency terms.
+    - The HPO project is phasing out percentages, so do not write new ones.
+    examples:
+    - value: 7/13
+      description: 7 of 13 examined persons
+    - value: 0/19
+      description: Looked for in 19 persons and found in none
+    - value: HP:0040282
+      description: Frequent, 30 to 79% of persons
+    - value: 25%
+      description: 25% of persons, without the size of the cohort
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype
+    see_also:
+    - https://obophenotype.github.io/human-phenotype-ontology/annotations/frequency/
     slot_uri: p2gx:frequency
     alias: frequency
     owner: PhenotypeAnnotation
@@ -661,7 +809,16 @@ slots:
     range: PhenotypeFrequency
   phenotypeAnnotation__sex:
     name: phenotypeAnnotation__sex
-    description: Sex the annotation is limited to.
+    annotations:
+      about:
+        tag: about
+        value: detail
+    description: Filled if the row applies to one sex only, for example because the
+      feature affects an organ of that sex. It is the phenotypic sex, not the chromosomal
+      sex. Empty means that the row is not limited to a sex.
+    examples:
+    - value: FEMALE
+      description: A rectovaginal fistula in females
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype
     slot_uri: p2gx:sex
     alias: sex
@@ -671,7 +828,22 @@ slots:
     range: AnnotationSexEnum
   phenotypeAnnotation__modifier:
     name: phenotypeAnnotation__modifier
-    description: Terms below Clinical modifier (HP:0012823), separated by semicolons.
+    annotations:
+      about:
+        tag: about
+        value: detail
+    description: Terms that describe the feature further, such as its severity, laterality
+      or triggers. They are terms below Clinical modifier (HP:0012823), separated
+      by semicolons.
+    comments:
+    - The schema checks that the values are HPO identifiers, not that they are modifiers.
+    examples:
+    - value: HP:0012825
+      description: Mild
+    - value: HP:0012828
+      description: Severe
+    - value: HP:0031796;HP:0025206
+      description: Recurrent, and triggered by cold
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype
     slot_uri: p2gx:modifier
     alias: modifier
@@ -682,7 +854,15 @@ slots:
     multivalued: true
   phenotypeAnnotation__aspect:
     name: phenotypeAnnotation__aspect
-    description: Branch of HPO that hpo_id is in.
+    annotations:
+      about:
+        tag: about
+        value: phenotype
+    description: The branch of HPO that the term in `hpo_id` belongs to, as one letter.
+      Most analyses use only `P`, the phenotypic abnormalities.
+    examples:
+    - value: P
+      description: A phenotypic abnormality
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype
     slot_uri: p2gx:aspect
     alias: aspect
@@ -693,8 +873,26 @@ slots:
     required: true
   phenotypeAnnotation__biocuration:
     name: phenotypeAnnotation__biocuration
-    description: Who made and revised the annotation, and when. The first entry is
-      the creation, later entries are separated by semicolons.
+    annotations:
+      about:
+        tag: about
+        value: provenance
+    description: Who made the annotation and when, followed by later revisions. Each
+      entry is a curator and a date in square brackets, entries are separated by semicolons.
+      The first entry is the creation of the annotation.
+    comments:
+    - Curators are given by ORCID in newer rows and by a short name after `HPO:` in
+      older ones, so the same person can occur in both forms.
+    - Orphanet rows all have the entry `ORPHA:orphadata` with the release date, not
+      the date of the annotation.
+    - Entries are not always in order of time. Sort them if you need the latest date.
+    examples:
+    - value: HPO:probinson[2021-06-21]
+      description: Created on 21 June 2021 and not revised
+    - value: HPO:probinson[2013-03-12];HPO:probinson[2020-11-01]
+      description: Created in 2013 and revised in 2020
+    - value: ORCID:0000-0002-0736-9199[2026-01-13]
+      description: A curator given by ORCID
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype
     slot_uri: p2gx:biocuration
     alias: biocuration
@@ -706,7 +904,13 @@ slots:
     multivalued: true
   phenotypeFileHeader__description:
     name: phenotypeFileHeader__description
-    description: What the file contains, with the number of diseases per source.
+    annotations:
+      about:
+        tag: about
+        value: provenance
+    description: What the file contains, with the number of diseases per database.
+    examples:
+    - value: '"HPO annotations for rare diseases [8495: OMIM; 47: DECIPHER; 4357 ORPHANET]"'
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype
     slot_uri: p2gx:description
     alias: description
@@ -717,7 +921,13 @@ slots:
     required: true
   phenotypeFileHeader__version:
     name: phenotypeFileHeader__version
-    description: Release date of the file.
+    annotations:
+      about:
+        tag: about
+        value: provenance
+    description: Release date of the file. Cite it when you publish results.
+    examples:
+    - value: '2026-12-09'
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype
     slot_uri: p2gx:version
     alias: version
@@ -728,7 +938,13 @@ slots:
     required: true
   phenotypeFileHeader__tracker:
     name: phenotypeFileHeader__tracker
-    description: Issue tracker for the annotations.
+    annotations:
+      about:
+        tag: about
+        value: provenance
+    description: Where to report errors in the annotations.
+    examples:
+    - value: https://github.com/obophenotype/human-phenotype-ontology/issues
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype
     slot_uri: p2gx:tracker
     alias: tracker
@@ -740,7 +956,14 @@ slots:
     pattern: ^https?://\S+$
   phenotypeFileHeader__hpo_version:
     name: phenotypeFileHeader__hpo_version
-    description: Versioned PURL of the HPO release the file was built with.
+    annotations:
+      about:
+        tag: about
+        value: provenance
+    description: Address of the HPO release the file was built with. Use this release
+      to look up labels and ancestors, so that all terms are found.
+    examples:
+    - value: http://purl.obolibrary.org/obo/hp/releases/2026-12-09/hp.json
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype
     slot_uri: p2gx:hpo_version
     alias: hpo_version
@@ -752,7 +975,18 @@ slots:
     pattern: ^http://purl\.obolibrary\.org/obo/hp/releases/\d{4}-\d{2}-\d{2}/hp\.(json|owl|obo)$
   geneToPhenotypeAssociation__ncbi_gene_id:
     name: geneToPhenotypeAssociation__ncbi_gene_id
-    description: NCBI Gene identifier, without a prefix.
+    annotations:
+      about:
+        tag: about
+        value: gene
+    description: The gene, as an NCBI Gene identifier without a prefix. It is the
+      stable key for the gene.
+    comments:
+    - genes_to_disease.txt writes the same identifier with a prefix, as `NCBIGene:16`.
+      Add or remove the prefix before you join the two files.
+    examples:
+    - value: '16'
+      description: AARS1
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_genes_to_phenotype
     slot_uri: p2gx:ncbi_gene_id
     alias: ncbi_gene_id
@@ -763,7 +997,16 @@ slots:
     required: true
   geneToPhenotypeAssociation__gene_symbol:
     name: geneToPhenotypeAssociation__gene_symbol
-    description: Symbol of the gene.
+    annotations:
+      about:
+        tag: about
+        value: gene
+    description: The symbol of the gene, for display. It is `-` if no symbol was found
+      for the identifier.
+    examples:
+    - value: AARS1
+    - value: '-'
+      description: No symbol found, use `ncbi_gene_id`
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_genes_to_phenotype
     slot_uri: p2gx:gene_symbol
     alias: gene_symbol
@@ -774,7 +1017,15 @@ slots:
     required: true
   geneToPhenotypeAssociation__hpo_id:
     name: geneToPhenotypeAssociation__hpo_id
-    description: HPO term the disease is annotated with.
+    annotations:
+      about:
+        tag: about
+        value: phenotype
+    description: An HPO term that the disease in `disease_id` is annotated with. Ancestors
+      of the term are not listed, they are in phenotype_to_genes.txt.
+    examples:
+    - value: HP:0002460
+      description: Distal muscle weakness
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_genes_to_phenotype
     slot_uri: p2gx:hpo_id
     alias: hpo_id
@@ -785,7 +1036,13 @@ slots:
     required: true
   geneToPhenotypeAssociation__hpo_name:
     name: geneToPhenotypeAssociation__hpo_name
-    description: Label of the HPO term.
+    annotations:
+      about:
+        tag: about
+        value: phenotype
+    description: The label of the HPO term in `hpo_id`.
+    examples:
+    - value: Distal muscle weakness
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_genes_to_phenotype
     slot_uri: p2gx:hpo_name
     alias: hpo_name
@@ -796,9 +1053,27 @@ slots:
     required: true
   geneToPhenotypeAssociation__frequency:
     name: geneToPhenotypeAssociation__frequency
-    description: How often the feature occurs in persons with the disease, or "-"
-      if it is not known.
+    annotations:
+      about:
+        tag: about
+        value: detail
+    description: How many of the persons with the disease have the feature, taken
+      from `frequency` in phenotype.hpoa. It is `-` if that cell is empty. It is the
+      frequency in persons with the disease, not in carriers of a variant in the gene.
+    comments:
+    - If phenotype.hpoa has several rows for the disease and the term, this is the
+      value of one of them. The counts are not added up. Use phenotype.hpoa if you
+      need the frequency over all studies.
+    examples:
+    - value: 15/15
+      description: All 15 examined persons
+    - value: HP:0040283
+      description: Occasional, 5 to 29% of persons
+    - value: '-'
+      description: Not known, or the annotation is negated
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_genes_to_phenotype
+    see_also:
+    - https://obophenotype.github.io/human-phenotype-ontology/annotations/frequency/
     slot_uri: p2gx:frequency
     alias: frequency
     owner: GeneToPhenotypeAssociation
@@ -808,7 +1083,17 @@ slots:
     required: true
   geneToPhenotypeAssociation__disease_id:
     name: geneToPhenotypeAssociation__disease_id
-    description: Disease that links the gene and the HPO term.
+    annotations:
+      about:
+        tag: about
+        value: disease
+    description: The disease that links the gene and the HPO term. The same gene and
+      term have one row for each disease that links them.
+    examples:
+    - value: OMIM:613287
+      description: A disease in OMIM
+    - value: ORPHA:33364
+      description: A disease in Orphanet
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_genes_to_phenotype
     slot_uri: p2gx:disease_id
     alias: disease_id
@@ -819,7 +1104,18 @@ slots:
     required: true
   phenotypeToGeneAssociation__hpo_id:
     name: phenotypeToGeneAssociation__hpo_id
-    description: HPO term the disease is annotated with, or an ancestor of it.
+    annotations:
+      about:
+        tag: about
+        value: phenotype
+    description: An HPO term. The disease in `disease_id` is annotated with this term
+      or with a term below it. The file does not say which of the two it is, check
+      genes_to_phenotype.txt for the annotated term.
+    examples:
+    - value: HP:0010721
+      description: Abnormal hair whorl
+    - value: HP:0000118
+      description: Phenotypic abnormality, with the genes of all terms below it
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype_to_genes
     slot_uri: p2gx:hpo_id
     alias: hpo_id
@@ -830,7 +1126,13 @@ slots:
     required: true
   phenotypeToGeneAssociation__hpo_name:
     name: phenotypeToGeneAssociation__hpo_name
-    description: Label of the HPO term.
+    annotations:
+      about:
+        tag: about
+        value: phenotype
+    description: The label of the HPO term in `hpo_id`.
+    examples:
+    - value: Abnormal hair whorl
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype_to_genes
     slot_uri: p2gx:hpo_name
     alias: hpo_name
@@ -841,7 +1143,18 @@ slots:
     required: true
   phenotypeToGeneAssociation__ncbi_gene_id:
     name: phenotypeToGeneAssociation__ncbi_gene_id
-    description: NCBI Gene identifier, without a prefix.
+    annotations:
+      about:
+        tag: about
+        value: gene
+    description: The gene, as an NCBI Gene identifier without a prefix. It is the
+      stable key for the gene.
+    comments:
+    - genes_to_disease.txt writes the same identifier with a prefix, as `NCBIGene:81609`.
+      Add or remove the prefix before you join the two files.
+    examples:
+    - value: '81609'
+      description: SNX27
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype_to_genes
     slot_uri: p2gx:ncbi_gene_id
     alias: ncbi_gene_id
@@ -852,7 +1165,13 @@ slots:
     required: true
   phenotypeToGeneAssociation__gene_symbol:
     name: phenotypeToGeneAssociation__gene_symbol
-    description: Symbol of the gene.
+    annotations:
+      about:
+        tag: about
+        value: gene
+    description: The symbol of the gene, for display.
+    examples:
+    - value: SNX27
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype_to_genes
     slot_uri: p2gx:gene_symbol
     alias: gene_symbol
@@ -863,7 +1182,17 @@ slots:
     required: true
   phenotypeToGeneAssociation__disease_id:
     name: phenotypeToGeneAssociation__disease_id
-    description: Disease that links the HPO term and the gene.
+    annotations:
+      about:
+        tag: about
+        value: disease
+    description: A disease that links the gene and the HPO term. For broad terms this
+      is not the full list of diseases, see the notes on the file.
+    examples:
+    - value: OMIM:621591
+      description: A disease in OMIM
+    - value: ORPHA:506358
+      description: A disease in Orphanet
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype_to_genes
     slot_uri: p2gx:disease_id
     alias: disease_id
@@ -874,8 +1203,19 @@ slots:
     required: true
   geneToDiseaseAssociation__ncbi_gene_id:
     name: geneToDiseaseAssociation__ncbi_gene_id
-    description: NCBI Gene identifier, with a prefix (unlike genes_to_phenotype.txt
-      and phenotype_to_genes.txt).
+    annotations:
+      about:
+        tag: about
+        value: gene
+    description: The gene, as an NCBI Gene identifier with the prefix `NCBIGene`.
+      It is the stable key for the gene.
+    comments:
+    - genes_to_phenotype.txt and phenotype_to_genes.txt write the same identifier
+      without the prefix, as `64170`. Add or remove the prefix before you join the
+      files.
+    examples:
+    - value: NCBIGene:64170
+      description: CARD9
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_genes_to_disease
     slot_uri: p2gx:ncbi_gene_id
     alias: ncbi_gene_id
@@ -886,7 +1226,16 @@ slots:
     required: true
   geneToDiseaseAssociation__gene_symbol:
     name: geneToDiseaseAssociation__gene_symbol
-    description: Symbol of the gene.
+    annotations:
+      about:
+        tag: about
+        value: gene
+    description: The symbol of the gene, for display. It is `-` if no symbol was found
+      for the identifier.
+    examples:
+    - value: CARD9
+    - value: '-'
+      description: No symbol found, use `ncbi_gene_id`
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_genes_to_disease
     slot_uri: p2gx:gene_symbol
     alias: gene_symbol
@@ -897,8 +1246,22 @@ slots:
     required: true
   geneToDiseaseAssociation__association_type:
     name: geneToDiseaseAssociation__association_type
-    description: Kind of association.
+    annotations:
+      about:
+        tag: about
+        value: detail
+    description: Whether the gene causes the disease or contributes to the risk for
+      it, as far as the source says so.
+    comments:
+    - The value follows from the source. It is `MENDELIAN` or `POLYGENIC` for OMIM
+      diseases and always `UNKNOWN` for Orphanet diseases, so a filter on `MENDELIAN`
+      removes all Orphanet rows.
+    examples:
+    - value: MENDELIAN
+      description: CARD9 and OMIM:212050
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_genes_to_disease
+    see_also:
+    - https://github.com/monarch-initiative/phenol/blob/master/phenol-annotations/src/main/java/org/monarchinitiative/phenol/annotations/assoc/Mim2GeneMedgenLoader.java
     slot_uri: p2gx:association_type
     alias: association_type
     owner: GeneToDiseaseAssociation
@@ -908,7 +1271,17 @@ slots:
     required: true
   geneToDiseaseAssociation__disease_id:
     name: geneToDiseaseAssociation__disease_id
-    description: Disease the gene is associated with.
+    annotations:
+      about:
+        tag: about
+        value: disease
+    description: The disease, as an OMIM or Orphanet identifier. It is the same identifier
+      as `database_id` in phenotype.hpoa.
+    examples:
+    - value: OMIM:212050
+      description: A disease in OMIM
+    - value: ORPHA:79414
+      description: Woolly hair nevus in Orphanet
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_genes_to_disease
     slot_uri: p2gx:disease_id
     alias: disease_id
@@ -919,7 +1292,17 @@ slots:
     required: true
   geneToDiseaseAssociation__source:
     name: geneToDiseaseAssociation__source
-    description: Address of the file the association was taken from.
+    annotations:
+      about:
+        tag: about
+        value: provenance
+    description: 'Address of the file the pair was taken from: `mim2gene_medgen` of
+      NCBI for OMIM diseases, `en_product6.xml` of Orphanet for Orphanet diseases.'
+    examples:
+    - value: ftp://ftp.ncbi.nlm.nih.gov/gene/DATA/mim2gene_medgen
+      description: OMIM diseases
+    - value: http://www.orphadata.org/data/xml/en_product6.xml
+      description: Orphanet diseases
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_genes_to_disease
     slot_uri: p2gx:source
     alias: source
@@ -931,7 +1314,16 @@ slots:
     pattern: ^(https?|ftp)://\S+$
   treatmentAnnotation__disease_id:
     name: treatmentAnnotation__disease_id
-    description: Mondo identifier of the disease.
+    annotations:
+      about:
+        tag: about
+        value: disease
+    description: The disease of the persons who receive the medical action, as a Mondo
+      identifier. It can be a single disease or a group, such as all subtypes of Bardet-Biedl
+      syndrome.
+    examples:
+    - value: MONDO:0010200
+      description: Wilson disease
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_treatment
     slot_uri: p2gx:disease_id
     alias: disease_id
@@ -942,7 +1334,16 @@ slots:
     required: true
   treatmentAnnotation__disease_name:
     name: treatmentAnnotation__disease_name
-    description: Name of the disease.
+    annotations:
+      about:
+        tag: about
+        value: disease
+    description: The name of the disease, for display. Use `disease_id` for joins.
+    comments:
+    - Names are not always the Mondo label, and their capitalisation differs between
+      rows.
+    examples:
+    - value: Wilson disease
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_treatment
     slot_uri: p2gx:disease_name
     alias: disease_name
@@ -953,7 +1354,17 @@ slots:
     required: true
   treatmentAnnotation__source_id:
     name: treatmentAnnotation__source_id
-    description: Publication the annotation was taken from.
+    annotations:
+      about:
+        tag: about
+        value: provenance
+    description: The publication the annotation was taken from, as a PubMed identifier
+      or the address of a chapter in NCBI Bookshelf, such as a GeneReviews entry.
+    examples:
+    - value: PMID:31113589
+      description: An article
+    - value: https://www.ncbi.nlm.nih.gov/books/NBK1345/
+      description: A chapter in NCBI Bookshelf
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_treatment
     slot_uri: p2gx:source_id
     alias: source_id
@@ -964,7 +1375,17 @@ slots:
     required: true
   treatmentAnnotation__maxo_id:
     name: treatmentAnnotation__maxo_id
-    description: MAxO term for the medical action.
+    annotations:
+      about:
+        tag: about
+        value: action
+    description: The medical action, as a term of the Medical Action Ontology. MAxO
+      has terms for kinds of drugs but not for single drugs, these are in `extension_id`.
+    examples:
+    - value: MAXO:0001175
+      description: liver transplantation
+    - value: MAXO:0000208
+      description: sodium channel inhibitor therapy
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_treatment
     slot_uri: p2gx:maxo_id
     alias: maxo_id
@@ -975,7 +1396,13 @@ slots:
     required: true
   treatmentAnnotation__maxo_name:
     name: treatmentAnnotation__maxo_name
-    description: Label of the MAxO term.
+    annotations:
+      about:
+        tag: about
+        value: action
+    description: The label of the MAxO term in `maxo_id`.
+    examples:
+    - value: liver transplantation
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_treatment
     slot_uri: p2gx:maxo_name
     alias: maxo_name
@@ -986,7 +1413,22 @@ slots:
     required: true
   treatmentAnnotation__hpo_id:
     name: treatmentAnnotation__hpo_id
-    description: HPO term for the phenotypic feature.
+    annotations:
+      about:
+        tag: about
+        value: phenotype
+    description: The phenotypic feature that the action is aimed at, as an HPO term.
+      The root term Phenotypic abnormality (HP:0000118) means that the action is for
+      the disease as a whole and not for a single feature.
+    comments:
+    - Some released rows have the Mondo identifier of the disease here instead of
+      HP:0000118. The schema reports them.
+    - The file has no label for this term.
+    examples:
+    - value: HP:0000819
+      description: Diabetes mellitus
+    - value: HP:0000118
+      description: The disease as a whole
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_treatment
     slot_uri: p2gx:hpo_id
     alias: hpo_id
@@ -997,8 +1439,24 @@ slots:
     required: true
   treatmentAnnotation__relation:
     name: treatmentAnnotation__relation
-    description: How the medical action relates to the phenotypic feature.
+    annotations:
+      about:
+        tag: about
+        value: action
+    description: What the medical action does for the phenotypic feature in persons
+      with the disease.
+    comments:
+    - Some released rows have `unknown` or `no_observed_benefit`, which are not defined
+      in the MAxOA documentation. The schema reports them.
+    examples:
+    - value: treats
+      description: Dietary intervention treats diabetes mellitus in Bardet-Biedl syndrome
+        1
+    - value: contraindicated
+      description: Lamotrigine should not be used in Dravet syndrome
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_treatment
+    see_also:
+    - https://monarch-initiative.github.io/maxo-annotations/relations.html
     slot_uri: p2gx:relation
     alias: relation
     owner: TreatmentAnnotation
@@ -1008,7 +1466,15 @@ slots:
     required: true
   treatmentAnnotation__evidence:
     name: treatmentAnnotation__evidence
-    description: Kind of evidence for the annotation.
+    annotations:
+      about:
+        tag: about
+        value: provenance
+    description: What kind of source the annotation is based on, a published study
+      (`PCS`) or a statement in a review (`TAS`).
+    examples:
+    - value: PCS
+      description: From a published clinical study
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_treatment
     slot_uri: p2gx:evidence
     alias: evidence
@@ -1019,7 +1485,16 @@ slots:
     required: true
   treatmentAnnotation__extension_id:
     name: treatmentAnnotation__extension_id
-    description: ChEBI term that specialises the medical action, e.g. the drug.
+    annotations:
+      about:
+        tag: about
+        value: action
+    description: The substance that makes the medical action specific, as a ChEBI
+      term. Mostly used for the drug, because MAxO only has terms for kinds of drugs.
+      Empty if the MAxO term says it all.
+    examples:
+    - value: CHEBI:6367
+      description: lamotrigine, with the action sodium channel inhibitor therapy
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_treatment
     slot_uri: p2gx:extension_id
     alias: extension_id
@@ -1029,7 +1504,13 @@ slots:
     range: ChebiId
   treatmentAnnotation__extension_name:
     name: treatmentAnnotation__extension_name
-    description: Label of the extension term.
+    annotations:
+      about:
+        tag: about
+        value: action
+    description: The label of the ChEBI term in `extension_id`.
+    examples:
+    - value: lamotrigine
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_treatment
     slot_uri: p2gx:extension_name
     alias: extension_name
@@ -1039,7 +1520,14 @@ slots:
     range: string
   treatmentAnnotation__comment:
     name: treatmentAnnotation__comment
-    description: Free text comment.
+    annotations:
+      about:
+        tag: about
+        value: detail
+    description: Free text of the curator, such as the route of a drug or the exact
+      procedure. Do not parse it.
+    examples:
+    - value: reconstruction by a neurosurgeon
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_treatment
     slot_uri: p2gx:comment
     alias: comment
@@ -1049,7 +1537,11 @@ slots:
     range: string
   treatmentAnnotation__other:
     name: treatmentAnnotation__other
-    description: Additional notes.
+    annotations:
+      about:
+        tag: about
+        value: detail
+    description: Additional notes. So far it is empty in all released rows.
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_treatment
     slot_uri: p2gx:other
     alias: other
@@ -1059,7 +1551,13 @@ slots:
     range: string
   treatmentAnnotation__author:
     name: treatmentAnnotation__author
-    description: ORCID of the curator.
+    annotations:
+      about:
+        tag: about
+        value: provenance
+    description: The curator who made the annotation, as an ORCID.
+    examples:
+    - value: ORCID:0000-0002-0736-9199
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_treatment
     slot_uri: p2gx:author
     alias: author
@@ -1070,7 +1568,14 @@ slots:
     required: true
   treatmentAnnotation__last_updated:
     name: treatmentAnnotation__last_updated
-    description: Date of the last change.
+    annotations:
+      about:
+        tag: about
+        value: provenance
+    description: The date of the last change to the annotation. Empty in rows without
+      a recorded change.
+    examples:
+    - value: '2023-07-12'
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_treatment
     slot_uri: p2gx:last_updated
     alias: last_updated
@@ -1080,7 +1585,16 @@ slots:
     range: IsoDate
   treatmentAnnotation__created:
     name: treatmentAnnotation__created
-    description: Date the annotation was created.
+    annotations:
+      about:
+        tag: about
+        value: provenance
+    description: The date the annotation was made.
+    comments:
+    - Some released rows have dates like `7/20/24` (month, day, year). The schema
+      reports them.
+    examples:
+    - value: '2024-07-22'
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_treatment
     slot_uri: p2gx:created
     alias: created
@@ -1091,7 +1605,14 @@ slots:
     required: true
   diagnosticAnnotation__hpo_id:
     name: diagnosticAnnotation__hpo_id
-    description: HPO term for the phenotypic feature.
+    annotations:
+      about:
+        tag: about
+        value: phenotype
+    description: The phenotypic feature to look for, as an HPO term.
+    examples:
+    - value: HP:0000902
+      description: Rib fusion
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_diagnostic
     slot_uri: p2gx:hpo_id
     alias: hpo_id
@@ -1102,7 +1623,14 @@ slots:
     required: true
   diagnosticAnnotation__hpo_label:
     name: diagnosticAnnotation__hpo_label
-    description: Label of the HPO term.
+    annotations:
+      about:
+        tag: about
+        value: phenotype
+    description: The label of the HPO term in `hpo_id`. The HPOA files call this column
+      `hpo_name`.
+    examples:
+    - value: Rib fusion
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_diagnostic
     slot_uri: p2gx:hpo_label
     alias: hpo_label
@@ -1113,7 +1641,16 @@ slots:
     required: true
   diagnosticAnnotation__predicate_id:
     name: diagnosticAnnotation__predicate_id
-    description: How the feature is observable through the medical action.
+    annotations:
+      about:
+        tag: about
+        value: action
+    description: Whether the action shows the feature after birth or before birth.
+    examples:
+    - value: is_observable_through
+      description: Rib fusion on a chest radiograph
+    - value: is_prenatally_observable_through
+      description: Rib fusion by fetal ultrasonography
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_diagnostic
     slot_uri: p2gx:predicate_id
     alias: predicate_id
@@ -1124,7 +1661,17 @@ slots:
     required: true
   diagnosticAnnotation__maxo_id:
     name: diagnosticAnnotation__maxo_id
-    description: MAxO term for the medical action.
+    annotations:
+      about:
+        tag: about
+        value: action
+    description: The medical action that can show the feature, as a term of the Medical
+      Action Ontology. It can be a procedure or an examination by a specialist.
+    examples:
+    - value: MAXO:0000487
+      description: clinical assessment
+    - value: MAXO:0000520
+      description: fetal ultrasonography
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_diagnostic
     slot_uri: p2gx:maxo_id
     alias: maxo_id
@@ -1135,7 +1682,14 @@ slots:
     required: true
   diagnosticAnnotation__maxo_label:
     name: diagnosticAnnotation__maxo_label
-    description: Label of the MAxO term.
+    annotations:
+      about:
+        tag: about
+        value: action
+    description: The label of the MAxO term in `maxo_id`. The treatment file calls
+      this column `maxo_name`.
+    examples:
+    - value: fetal ultrasonography
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_diagnostic
     slot_uri: p2gx:maxo_label
     alias: maxo_label
@@ -1146,7 +1700,15 @@ slots:
     required: true
   diagnosticAnnotation__creator_id:
     name: diagnosticAnnotation__creator_id
-    description: ORCID of the curator.
+    annotations:
+      about:
+        tag: about
+        value: provenance
+    description: The curator who made the annotation, as an ORCID.
+    comments:
+    - Some rows have the ORCID without the prefix `ORCID:`. The schema reports them.
+    examples:
+    - value: ORCID:0000-0003-1502-5000
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_diagnostic
     slot_uri: p2gx:creator_id
     alias: creator_id
@@ -1157,7 +1719,13 @@ slots:
     required: true
   diagnosticFileHeader__description:
     name: diagnosticFileHeader__description
+    annotations:
+      about:
+        tag: about
+        value: provenance
     description: What the file contains.
+    examples:
+    - value: 'MAxO/HPO curation file: diagnostic observability of HPO terms'
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_diagnostic
     slot_uri: p2gx:description
     alias: description
@@ -1168,7 +1736,13 @@ slots:
     required: true
   diagnosticFileHeader__version:
     name: diagnosticFileHeader__version
+    annotations:
+      about:
+        tag: about
+        value: provenance
     description: Date of the file.
+    examples:
+    - value: '2025-05-31'
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_diagnostic
     slot_uri: p2gx:version
     alias: version
@@ -1181,9 +1755,60 @@ classes:
   PhenotypeAnnotation:
     name: PhenotypeAnnotation
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/PhenotypeAnnotation
-    description: A phenotypic feature, mode of inheritance or course that is present,
-      or explicitly absent, in persons with a disease.
+    annotations:
+      file_name:
+        tag: file_name
+        value: phenotype.hpoa
+      command:
+        tag: command
+        value: hpoa
+      file_type:
+        tag: file_type
+        value: phenotype
+      header_class:
+        tag: header_class
+        value: PhenotypeFileHeader
+      download:
+        tag: download
+        value: https://github.com/obophenotype/human-phenotype-ontology/releases/latest/download/phenotype.hpoa
+    description: The main annotation file of the HPO project. Each row says that a
+      phenotypic feature, a mode of inheritance or a clinical course is present, or
+      explicitly absent, in persons with a disease, and gives the source for it. The
+      three gene files are derived from this one.
+    title: Disease to phenotype annotations
+    comments:
+    - Filter out rows with `NOT` in `qualifier` and rows with a frequency of 0, such
+      as `0/19`, before you treat a row as "the disease has this feature".
+    - Not every row is a phenotypic feature. Keep only `aspect` `P` for phenotype
+      similarity; the other rows are inheritance, clinical course, modifiers and past
+      medical history.
+    - A disease can have several rows for the same HPO term, one per publication,
+      each with its own frequency.
+    - OMIM, Orphanet and DECIPHER entries for the same disease are separate diseases
+      here. The file has no mapping between them.
+    - The HPO documentation asks you to contact OMIM before you reuse rows with the
+      evidence code `IEA` in other software products.
+    examples:
+    - description: Rectovaginal fistula with onset in infancy, seen in the one female
+        examined in PMID:19890111.
+      object:
+        database_id: OMIM:612567
+        disease_name: Inflammatory bowel disease 25, early onset, autosomal recessive
+        hpo_id: HP:0000143
+        reference:
+        - PMID:19890111
+        evidence: PCS
+        onset: HP:0003593
+        frequency: 1/1
+        sex: FEMALE
+        aspect: P
+        biocuration:
+        - HPO:probinson[2013-03-12]
+        - HPO:probinson[2020-11-01]
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype
+    see_also:
+    - https://obophenotype.github.io/human-phenotype-ontology/annotations/phenotype_hpoa/
+    - https://obophenotype.github.io/human-phenotype-ontology/annotations/creation/
     slots:
     - phenotypeAnnotation__database_id
     - phenotypeAnnotation__disease_name
@@ -1200,61 +1825,246 @@ classes:
     attributes:
       database_id:
         name: database_id
-        description: Disease the annotation is about.
+        annotations:
+          about:
+            tag: about
+            value: disease
+        description: 'The disease the row is about, as an identifier of the database
+          that defines it: OMIM, Orphanet (prefix `ORPHA`) or DECIPHER. The prefix
+          also tells you who made the annotation. `OMIM` and `DECIPHER` rows are curated
+          by the HPO team, `ORPHA` rows come from Orphanet.'
+        comments:
+        - The HPO documentation also mentions the prefixes `MIM` and `MONDO`. They
+          are not used in the released file.
+        examples:
+        - value: OMIM:154700
+          description: Marfan syndrome in OMIM
+        - value: ORPHA:79414
+          description: Woolly hair nevus in Orphanet
+        - value: DECIPHER:16
+          description: 22q11 deletion syndrome in DECIPHER
         range: RareDiseaseId
         required: true
       disease_name:
         name: disease_name
-        description: Name of the disease in its source database.
+        annotations:
+          about:
+            tag: about
+            value: disease
+        description: The name of the disease in the database that `database_id` comes
+          from. Use it for display and `database_id` for joins.
+        comments:
+        - Some names end with a space, and a few identifiers occur with more than
+          one spelling of the name. Trim the name before you compare it.
+        examples:
+        - value: Marfan syndrome
+        - value: 22q11 deletion syndrome (Velocardiofacial / DiGeorge syndrome)
         range: Label
         required: true
       qualifier:
         name: qualifier
-        description: NOT if the disease is not characterised by the HPO term. The
-          HPO documentation plans to replace it by precise frequencies (e.g. 0/19).
+        annotations:
+          about:
+            tag: about
+            value: detail
+        description: '`NOT` if persons with the disease do not have the feature in
+          `hpo_id`, otherwise empty. An empty cell means that the row is a normal,
+          positive annotation.'
+        comments:
+        - Only Orphanet rows use `NOT`. The HPO team records absence as a frequency
+          of 0, for example `0/19`, because it keeps the size of the cohort. To find
+          all negative annotations, check both columns.
+        - The HPO project plans to replace this column by such frequencies.
+        examples:
+        - value: NOT
+          description: The feature is not part of the disease
+        see_also:
+        - https://obophenotype.github.io/human-phenotype-ontology/annotations/normal/
         range: QualifierEnum
       hpo_id:
         name: hpo_id
-        description: HPO term the disease is annotated with.
+        annotations:
+          about:
+            tag: about
+            value: phenotype
+        description: The HPO term that describes the feature, inheritance, course,
+          modifier or history. The column `aspect` says which of these it is. The
+          file has no term label, look it up in the HPO release named in the `hpo-version`
+          line.
+        comments:
+        - Rows give the most specific term that the source supports. A disease annotated
+          with a term also has all ancestors of the term, unless the row is negated.
+        examples:
+        - value: HP:0001166
+          description: Arachnodactyly
+        - value: HP:0000006
+          description: Autosomal dominant inheritance
+        - value: HP:0003593
+          description: Infantile onset, here the onset of the disease
         range: HpoId
         required: true
       reference:
         name: reference
-        description: Sources of the annotation, separated by semicolons.
+        annotations:
+          about:
+            tag: about
+            value: provenance
+        description: Where the information was taken from. Usually a publication (`PMID`),
+          or the disease entry itself in OMIM, Orphanet or DECIPHER. A few rows cite
+          a book or a web address. Several sources are separated by semicolons.
+        comments:
+        - If `reference` is the same as `database_id`, the information comes from
+          the entry in the disease database and not from a study.
+        examples:
+        - value: PMID:19890111
+          description: A publication
+        - value: PMID:21519361;PMID:19890111
+          description: Two publications
+        - value: OMIM:607155
+          description: The OMIM entry of the disease
+        - value: ISBN-10:0-19-262896-8
+          description: A book
         range: AnnotationReference
         required: true
         multivalued: true
       evidence:
         name: evidence
-        description: Kind of evidence for the annotation.
+        annotations:
+          about:
+            tag: about
+            value: provenance
+        description: 'What kind of source the annotation is based on: text mining
+          (`IEA`), a statement in a database or review (`TAS`), or a published study
+          (`PCS`). Use it to restrict an analysis to annotations from the literature.'
+        comments:
+        - All Orphanet rows are `TAS`.
+        examples:
+        - value: PCS
+          description: From a published clinical study
+        see_also:
+        - https://obophenotype.github.io/human-phenotype-ontology/annotations/creation/
         range: HpoaEvidenceEnum
         required: true
       onset:
         name: onset
-        description: Onset of the feature, a term below Onset (HP:0003674).
+        annotations:
+          about:
+            tag: about
+            value: detail
+        description: The age at which the feature in `hpo_id` appears, as a term below
+          Onset (HP:0003674). Empty if the onset is not known, which is the case for
+          almost all rows.
+        comments:
+        - This is the onset of the feature. The onset of the disease as a whole is
+          a row of its own, with the onset term in `hpo_id` and `aspect` `C`.
+        - The schema checks that the value is an HPO identifier, not that it is an
+          onset term.
+        examples:
+        - value: HP:0003577
+          description: Congenital onset
+        - value: HP:0003593
+          description: Infantile onset
+        - value: HP:0011463
+          description: Childhood onset
         range: HpoId
       frequency:
         name: frequency
-        description: How often the feature occurs in persons with the disease.
+        annotations:
+          about:
+            tag: about
+            value: detail
+        description: 'How many of the persons with the disease have the feature. There
+          are three notations: a count of affected and examined persons (`7/13`),
+          an HPO frequency term that stands for a range, or a percentage. An empty
+          cell means that the frequency is not known.'
+        comments:
+        - Counts come from the study in `reference`. In `7/13`, 7 of 13 examined persons
+          had the feature, and it was ruled out in the other 6. To combine studies,
+          add up the numerators and the denominators.
+        - Orphanet rows always use frequency terms.
+        - The HPO project is phasing out percentages, so do not write new ones.
+        examples:
+        - value: 7/13
+          description: 7 of 13 examined persons
+        - value: 0/19
+          description: Looked for in 19 persons and found in none
+        - value: HP:0040282
+          description: Frequent, 30 to 79% of persons
+        - value: 25%
+          description: 25% of persons, without the size of the cohort
+        see_also:
+        - https://obophenotype.github.io/human-phenotype-ontology/annotations/frequency/
         range: PhenotypeFrequency
       sex:
         name: sex
-        description: Sex the annotation is limited to.
+        annotations:
+          about:
+            tag: about
+            value: detail
+        description: Filled if the row applies to one sex only, for example because
+          the feature affects an organ of that sex. It is the phenotypic sex, not
+          the chromosomal sex. Empty means that the row is not limited to a sex.
+        examples:
+        - value: FEMALE
+          description: A rectovaginal fistula in females
         range: AnnotationSexEnum
       modifier:
         name: modifier
-        description: Terms below Clinical modifier (HP:0012823), separated by semicolons.
+        annotations:
+          about:
+            tag: about
+            value: detail
+        description: Terms that describe the feature further, such as its severity,
+          laterality or triggers. They are terms below Clinical modifier (HP:0012823),
+          separated by semicolons.
+        comments:
+        - The schema checks that the values are HPO identifiers, not that they are
+          modifiers.
+        examples:
+        - value: HP:0012825
+          description: Mild
+        - value: HP:0012828
+          description: Severe
+        - value: HP:0031796;HP:0025206
+          description: Recurrent, and triggered by cold
         range: HpoId
         multivalued: true
       aspect:
         name: aspect
-        description: Branch of HPO that hpo_id is in.
+        annotations:
+          about:
+            tag: about
+            value: phenotype
+        description: The branch of HPO that the term in `hpo_id` belongs to, as one
+          letter. Most analyses use only `P`, the phenotypic abnormalities.
+        examples:
+        - value: P
+          description: A phenotypic abnormality
         range: AspectEnum
         required: true
       biocuration:
         name: biocuration
-        description: Who made and revised the annotation, and when. The first entry
-          is the creation, later entries are separated by semicolons.
+        annotations:
+          about:
+            tag: about
+            value: provenance
+        description: Who made the annotation and when, followed by later revisions.
+          Each entry is a curator and a date in square brackets, entries are separated
+          by semicolons. The first entry is the creation of the annotation.
+        comments:
+        - Curators are given by ORCID in newer rows and by a short name after `HPO:`
+          in older ones, so the same person can occur in both forms.
+        - Orphanet rows all have the entry `ORPHA:orphadata` with the release date,
+          not the date of the annotation.
+        - Entries are not always in order of time. Sort them if you need the latest
+          date.
+        examples:
+        - value: HPO:probinson[2021-06-21]
+          description: Created on 21 June 2021 and not revised
+        - value: HPO:probinson[2013-03-12];HPO:probinson[2020-11-01]
+          description: Created in 2013 and revised in 2020
+        - value: ORCID:0000-0002-0736-9199[2026-01-13]
+          description: A curator given by ORCID
         range: BiocurationEntry
         required: true
         multivalued: true
@@ -1264,6 +2074,7 @@ classes:
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/PhenotypeFileHeader
     description: 'The "#key: value" lines at the top of phenotype.hpoa. A hyphen in
       a key is an underscore here (hpo-version is hpo_version).'
+    title: Lines at the top of phenotype.hpoa
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype
     slots:
     - phenotypeFileHeader__description
@@ -1273,30 +2084,94 @@ classes:
     attributes:
       description:
         name: description
-        description: What the file contains, with the number of diseases per source.
+        annotations:
+          about:
+            tag: about
+            value: provenance
+        description: What the file contains, with the number of diseases per database.
+        examples:
+        - value: '"HPO annotations for rare diseases [8495: OMIM; 47: DECIPHER; 4357
+            ORPHANET]"'
         range: Label
         required: true
       version:
         name: version
-        description: Release date of the file.
+        annotations:
+          about:
+            tag: about
+            value: provenance
+        description: Release date of the file. Cite it when you publish results.
+        examples:
+        - value: '2026-12-09'
         range: IsoDate
         required: true
       tracker:
         name: tracker
-        description: Issue tracker for the annotations.
+        annotations:
+          about:
+            tag: about
+            value: provenance
+        description: Where to report errors in the annotations.
+        examples:
+        - value: https://github.com/obophenotype/human-phenotype-ontology/issues
         required: true
         pattern: ^https?://\S+$
       hpo_version:
         name: hpo_version
-        description: Versioned PURL of the HPO release the file was built with.
+        annotations:
+          about:
+            tag: about
+            value: provenance
+        description: Address of the HPO release the file was built with. Use this
+          release to look up labels and ancestors, so that all terms are found.
+        examples:
+        - value: http://purl.obolibrary.org/obo/hp/releases/2026-12-09/hp.json
         required: true
         pattern: ^http://purl\.obolibrary\.org/obo/hp/releases/\d{4}-\d{2}-\d{2}/hp\.(json|owl|obo)$
     class_uri: p2gx:PhenotypeFileHeader
   GeneToPhenotypeAssociation:
     name: GeneToPhenotypeAssociation
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/GeneToPhenotypeAssociation
-    description: A gene, an HPO term, and the disease that links them.
+    annotations:
+      file_name:
+        tag: file_name
+        value: genes_to_phenotype.txt
+      command:
+        tag: command
+        value: hpoa
+      file_type:
+        tag: file_type
+        value: genes-to-phenotype
+      download:
+        tag: download
+        value: https://github.com/obophenotype/human-phenotype-ontology/releases/latest/download/genes_to_phenotype.txt
+    description: 'For each gene, the HPO terms of the diseases it is associated with.
+      A row joins genes_to_disease.txt and phenotype.hpoa: the gene is linked to the
+      disease, and the disease is annotated with the term. It lists the annotated
+      terms only, not their ancestors.'
+    title: Genes and the phenotypes of their diseases
+    comments:
+    - The link between gene and phenotype always goes through a disease. A row does
+      not say that a study observed the feature in carriers of a variant in the gene.
+    - Negative annotations are included without a mark. If the disease has the term
+      with `NOT` in phenotype.hpoa, the row is still here, with `-` as its frequency.
+      Join with phenotype.hpoa on `disease_id` and `hpo_id` to remove these rows.
+    - Diseases from OMIM and Orphanet only. DECIPHER diseases are left out.
+    - The file includes terms for inheritance, clinical course, modifiers and past
+      medical history, not only phenotypic abnormalities.
+    examples:
+    - description: All 15 examined persons with the disease OMIM:613287, which is
+        caused by AARS1, had distal muscle weakness.
+      object:
+        ncbi_gene_id: '16'
+        gene_symbol: AARS1
+        hpo_id: HP:0002460
+        hpo_name: Distal muscle weakness
+        frequency: 15/15
+        disease_id: OMIM:613287
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_genes_to_phenotype
+    see_also:
+    - https://obophenotype.github.io/human-phenotype-ontology/annotations/genes_to_phenotype/
     slots:
     - geneToPhenotypeAssociation__ncbi_gene_id
     - geneToPhenotypeAssociation__gene_symbol
@@ -1307,41 +2182,143 @@ classes:
     attributes:
       ncbi_gene_id:
         name: ncbi_gene_id
-        description: NCBI Gene identifier, without a prefix.
+        annotations:
+          about:
+            tag: about
+            value: gene
+        description: The gene, as an NCBI Gene identifier without a prefix. It is
+          the stable key for the gene.
+        comments:
+        - genes_to_disease.txt writes the same identifier with a prefix, as `NCBIGene:16`.
+          Add or remove the prefix before you join the two files.
+        examples:
+        - value: '16'
+          description: AARS1
         range: NcbiGeneNumber
         required: true
       gene_symbol:
         name: gene_symbol
-        description: Symbol of the gene.
+        annotations:
+          about:
+            tag: about
+            value: gene
+        description: The symbol of the gene, for display. It is `-` if no symbol was
+          found for the identifier.
+        examples:
+        - value: AARS1
+        - value: '-'
+          description: No symbol found, use `ncbi_gene_id`
         range: GeneSymbol
         required: true
       hpo_id:
         name: hpo_id
-        description: HPO term the disease is annotated with.
+        annotations:
+          about:
+            tag: about
+            value: phenotype
+        description: An HPO term that the disease in `disease_id` is annotated with.
+          Ancestors of the term are not listed, they are in phenotype_to_genes.txt.
+        examples:
+        - value: HP:0002460
+          description: Distal muscle weakness
         range: HpoId
         required: true
       hpo_name:
         name: hpo_name
-        description: Label of the HPO term.
+        annotations:
+          about:
+            tag: about
+            value: phenotype
+        description: The label of the HPO term in `hpo_id`.
+        examples:
+        - value: Distal muscle weakness
         range: Label
         required: true
       frequency:
         name: frequency
-        description: How often the feature occurs in persons with the disease, or
-          "-" if it is not known.
+        annotations:
+          about:
+            tag: about
+            value: detail
+        description: How many of the persons with the disease have the feature, taken
+          from `frequency` in phenotype.hpoa. It is `-` if that cell is empty. It
+          is the frequency in persons with the disease, not in carriers of a variant
+          in the gene.
+        comments:
+        - If phenotype.hpoa has several rows for the disease and the term, this is
+          the value of one of them. The counts are not added up. Use phenotype.hpoa
+          if you need the frequency over all studies.
+        examples:
+        - value: 15/15
+          description: All 15 examined persons
+        - value: HP:0040283
+          description: Occasional, 5 to 29% of persons
+        - value: '-'
+          description: Not known, or the annotation is negated
+        see_also:
+        - https://obophenotype.github.io/human-phenotype-ontology/annotations/frequency/
         range: GeneToPhenotypeFrequency
         required: true
       disease_id:
         name: disease_id
-        description: Disease that links the gene and the HPO term.
+        annotations:
+          about:
+            tag: about
+            value: disease
+        description: The disease that links the gene and the HPO term. The same gene
+          and term have one row for each disease that links them.
+        examples:
+        - value: OMIM:613287
+          description: A disease in OMIM
+        - value: ORPHA:33364
+          description: A disease in Orphanet
         range: RareDiseaseId
         required: true
     class_uri: p2gx:GeneToPhenotypeAssociation
   PhenotypeToGeneAssociation:
     name: PhenotypeToGeneAssociation
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/PhenotypeToGeneAssociation
-    description: An HPO term, a gene, and the disease that links them.
+    annotations:
+      file_name:
+        tag: file_name
+        value: phenotype_to_genes.txt
+      command:
+        tag: command
+        value: hpoa
+      file_type:
+        tag: file_type
+        value: phenotype-to-genes
+      download:
+        tag: download
+        value: https://github.com/obophenotype/human-phenotype-ontology/releases/latest/download/phenotype_to_genes.txt
+    description: For each HPO term, all genes linked to the term or to any term below
+      it. Use it to get the genes for a broad term such as Abnormality of the cardiovascular
+      system without reading the ontology. It is the opposite view of genes_to_phenotype.txt,
+      with the ancestors added.
+    title: Phenotypes and the genes of their diseases
+    comments:
+    - The genes of a term are complete, the diseases are not. For a term with annotated
+      terms below it, a gene is listed with the diseases of only one of those terms.
+      For the diseases of a gene, use genes_to_phenotype.txt or genes_to_disease.txt.
+    - Negative annotations are included without a mark, as in genes_to_phenotype.txt.
+    - The HPO documentation says that the file only has terms below Phenotypic abnormality
+      (HP:0000118). The released file also has inheritance, clinical course, modifiers,
+      past medical history and the root term All (HP:0000001).
+    - Do not count rows to compare terms. Broad terms contain the genes of all terms
+      below them.
+    - Diseases from OMIM and Orphanet only. DECIPHER diseases are left out, and so
+      are genes without a symbol.
+    examples:
+    - description: SNX27 is linked to Abnormal hair whorl through the disease OMIM:621591.
+      object:
+        hpo_id: HP:0010721
+        hpo_name: Abnormal hair whorl
+        ncbi_gene_id: '81609'
+        gene_symbol: SNX27
+        disease_id: OMIM:621591
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_phenotype_to_genes
+    see_also:
+    - https://obophenotype.github.io/human-phenotype-ontology/annotations/phenotype_to_genes/
     slots:
     - phenotypeToGeneAssociation__hpo_id
     - phenotypeToGeneAssociation__hpo_name
@@ -1351,35 +2328,110 @@ classes:
     attributes:
       hpo_id:
         name: hpo_id
-        description: HPO term the disease is annotated with, or an ancestor of it.
+        annotations:
+          about:
+            tag: about
+            value: phenotype
+        description: An HPO term. The disease in `disease_id` is annotated with this
+          term or with a term below it. The file does not say which of the two it
+          is, check genes_to_phenotype.txt for the annotated term.
+        examples:
+        - value: HP:0010721
+          description: Abnormal hair whorl
+        - value: HP:0000118
+          description: Phenotypic abnormality, with the genes of all terms below it
         range: HpoId
         required: true
       hpo_name:
         name: hpo_name
-        description: Label of the HPO term.
+        annotations:
+          about:
+            tag: about
+            value: phenotype
+        description: The label of the HPO term in `hpo_id`.
+        examples:
+        - value: Abnormal hair whorl
         range: Label
         required: true
       ncbi_gene_id:
         name: ncbi_gene_id
-        description: NCBI Gene identifier, without a prefix.
+        annotations:
+          about:
+            tag: about
+            value: gene
+        description: The gene, as an NCBI Gene identifier without a prefix. It is
+          the stable key for the gene.
+        comments:
+        - genes_to_disease.txt writes the same identifier with a prefix, as `NCBIGene:81609`.
+          Add or remove the prefix before you join the two files.
+        examples:
+        - value: '81609'
+          description: SNX27
         range: NcbiGeneNumber
         required: true
       gene_symbol:
         name: gene_symbol
-        description: Symbol of the gene.
+        annotations:
+          about:
+            tag: about
+            value: gene
+        description: The symbol of the gene, for display.
+        examples:
+        - value: SNX27
         range: GeneSymbol
         required: true
       disease_id:
         name: disease_id
-        description: Disease that links the HPO term and the gene.
+        annotations:
+          about:
+            tag: about
+            value: disease
+        description: A disease that links the gene and the HPO term. For broad terms
+          this is not the full list of diseases, see the notes on the file.
+        examples:
+        - value: OMIM:621591
+          description: A disease in OMIM
+        - value: ORPHA:506358
+          description: A disease in Orphanet
         range: RareDiseaseId
         required: true
     class_uri: p2gx:PhenotypeToGeneAssociation
   GeneToDiseaseAssociation:
     name: GeneToDiseaseAssociation
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/GeneToDiseaseAssociation
-    description: An association between a gene and a disease.
+    annotations:
+      file_name:
+        tag: file_name
+        value: genes_to_disease.txt
+      command:
+        tag: command
+        value: hpoa
+      file_type:
+        tag: file_type
+        value: genes-to-disease
+      download:
+        tag: download
+        value: https://github.com/obophenotype/human-phenotype-ontology/releases/latest/download/genes_to_disease.txt
+    description: The gene and disease pairs that the HPO project uses to connect genes
+      with phenotypes. They are taken from NCBI for OMIM diseases and from Orphanet
+      for Orphanet diseases, and are not curated by the HPO team.
+    title: Genes and their diseases
+    comments:
+    - The same disease can be in the file twice, once with its OMIM and once with
+      its Orphanet identifier.
+    - A disease can be listed here without phenotype annotations. Such pairs do not
+      occur in genes_to_phenotype.txt.
+    examples:
+    - description: CARD9 is associated with the disease OMIM:212050.
+      object:
+        ncbi_gene_id: NCBIGene:64170
+        gene_symbol: CARD9
+        association_type: MENDELIAN
+        disease_id: OMIM:212050
+        source: ftp://ftp.ncbi.nlm.nih.gov/gene/DATA/mim2gene_medgen
     from_schema: https://w3id.org/P2GX/p2gx-schemas/hpoa_genes_to_disease
+    see_also:
+    - https://obophenotype.github.io/human-phenotype-ontology/annotations/genes_to_disease/
     slots:
     - geneToDiseaseAssociation__ncbi_gene_id
     - geneToDiseaseAssociation__gene_symbol
@@ -1389,37 +2441,138 @@ classes:
     attributes:
       ncbi_gene_id:
         name: ncbi_gene_id
-        description: NCBI Gene identifier, with a prefix (unlike genes_to_phenotype.txt
-          and phenotype_to_genes.txt).
+        annotations:
+          about:
+            tag: about
+            value: gene
+        description: The gene, as an NCBI Gene identifier with the prefix `NCBIGene`.
+          It is the stable key for the gene.
+        comments:
+        - genes_to_phenotype.txt and phenotype_to_genes.txt write the same identifier
+          without the prefix, as `64170`. Add or remove the prefix before you join
+          the files.
+        examples:
+        - value: NCBIGene:64170
+          description: CARD9
         range: NcbiGeneCurie
         required: true
       gene_symbol:
         name: gene_symbol
-        description: Symbol of the gene.
+        annotations:
+          about:
+            tag: about
+            value: gene
+        description: The symbol of the gene, for display. It is `-` if no symbol was
+          found for the identifier.
+        examples:
+        - value: CARD9
+        - value: '-'
+          description: No symbol found, use `ncbi_gene_id`
         range: GeneSymbol
         required: true
       association_type:
         name: association_type
-        description: Kind of association.
+        annotations:
+          about:
+            tag: about
+            value: detail
+        description: Whether the gene causes the disease or contributes to the risk
+          for it, as far as the source says so.
+        comments:
+        - The value follows from the source. It is `MENDELIAN` or `POLYGENIC` for
+          OMIM diseases and always `UNKNOWN` for Orphanet diseases, so a filter on
+          `MENDELIAN` removes all Orphanet rows.
+        examples:
+        - value: MENDELIAN
+          description: CARD9 and OMIM:212050
+        see_also:
+        - https://github.com/monarch-initiative/phenol/blob/master/phenol-annotations/src/main/java/org/monarchinitiative/phenol/annotations/assoc/Mim2GeneMedgenLoader.java
         range: GeneDiseaseAssociationTypeEnum
         required: true
       disease_id:
         name: disease_id
-        description: Disease the gene is associated with.
+        annotations:
+          about:
+            tag: about
+            value: disease
+        description: The disease, as an OMIM or Orphanet identifier. It is the same
+          identifier as `database_id` in phenotype.hpoa.
+        examples:
+        - value: OMIM:212050
+          description: A disease in OMIM
+        - value: ORPHA:79414
+          description: Woolly hair nevus in Orphanet
         range: RareDiseaseId
         required: true
       source:
         name: source
-        description: Address of the file the association was taken from.
+        annotations:
+          about:
+            tag: about
+            value: provenance
+        description: 'Address of the file the pair was taken from: `mim2gene_medgen`
+          of NCBI for OMIM diseases, `en_product6.xml` of Orphanet for Orphanet diseases.'
+        examples:
+        - value: ftp://ftp.ncbi.nlm.nih.gov/gene/DATA/mim2gene_medgen
+          description: OMIM diseases
+        - value: http://www.orphadata.org/data/xml/en_product6.xml
+          description: Orphanet diseases
         required: true
         pattern: ^(https?|ftp)://\S+$
     class_uri: p2gx:GeneToDiseaseAssociation
   TreatmentAnnotation:
     name: TreatmentAnnotation
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/TreatmentAnnotation
-    description: A medical action applied to a phenotypic feature in persons with
-      a disease, with the publication it was taken from.
+    annotations:
+      file_name:
+        tag: file_name
+        value: maxo-annotations.tsv
+      command:
+        tag: command
+        value: maxoa
+      file_type:
+        tag: file_type
+        value: treatment
+      download:
+        tag: download
+        value: https://github.com/monarch-initiative/MAxO/releases/latest/download/maxo-annotations.tsv
+    description: Medical actions for persons with a rare disease, such as drugs, surgery,
+      diets or things to avoid. Each row links an action to a phenotypic feature in
+      a disease, says whether the action treats or prevents it or should be avoided,
+      and cites the publication.
+    title: Treatments for the phenotypes of a disease
+    comments:
+    - This is a record of the literature, not a treatment guideline. A row can be
+      based on a case report or a small number of persons.
+    - Read `relation` before you use a row. Some rows say that an action is contraindicated
+      or had no observed effect.
+    - Diseases are Mondo identifiers, the HPOA files use OMIM, Orphanet and DECIPHER.
+      You need the Mondo mappings to join them.
+    - The released file has rows that do not follow this schema, for example dates
+      like `7/20/24` and Mondo identifiers in `hpo_id`. Run the validator to list
+      them.
+    examples:
+    - description: Sodium channel inhibitors, here lamotrigine, are contraindicated
+        for myoclonic seizures in Dravet syndrome.
+      object:
+        disease_id: MONDO:0100079
+        disease_name: Epileptic Encephalopathy, Early Infantile, 6 (dravet Syndrome)
+        source_id: PMID:9596203
+        maxo_id: MAXO:0000208
+        maxo_name: sodium channel inhibitor therapy
+        hpo_id: HP:0032794
+        relation: contraindicated
+        evidence: TAS
+        extension_id: CHEBI:6367
+        extension_name: lamotrigine
+        comment: Seizures can worsen on withdrawing lamotrigine.
+        author: ORCID:0000-0002-1735-8178
+        last_updated: '2023-07-12'
+        created: '2023-07-12'
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_treatment
+    see_also:
+    - https://monarch-initiative.github.io/maxo-annotations/guidelines.html
+    - https://monarch-initiative.github.io/maxo-annotations/structure.html
     slots:
     - treatmentAnnotation__disease_id
     - treatmentAnnotation__disease_name
@@ -1439,77 +2592,245 @@ classes:
     attributes:
       disease_id:
         name: disease_id
-        description: Mondo identifier of the disease.
+        annotations:
+          about:
+            tag: about
+            value: disease
+        description: The disease of the persons who receive the medical action, as
+          a Mondo identifier. It can be a single disease or a group, such as all subtypes
+          of Bardet-Biedl syndrome.
+        examples:
+        - value: MONDO:0010200
+          description: Wilson disease
         range: MondoId
         required: true
       disease_name:
         name: disease_name
-        description: Name of the disease.
+        annotations:
+          about:
+            tag: about
+            value: disease
+        description: The name of the disease, for display. Use `disease_id` for joins.
+        comments:
+        - Names are not always the Mondo label, and their capitalisation differs between
+          rows.
+        examples:
+        - value: Wilson disease
         range: Label
         required: true
       source_id:
         name: source_id
-        description: Publication the annotation was taken from.
+        annotations:
+          about:
+            tag: about
+            value: provenance
+        description: The publication the annotation was taken from, as a PubMed identifier
+          or the address of a chapter in NCBI Bookshelf, such as a GeneReviews entry.
+        examples:
+        - value: PMID:31113589
+          description: An article
+        - value: https://www.ncbi.nlm.nih.gov/books/NBK1345/
+          description: A chapter in NCBI Bookshelf
         range: MaxoaSource
         required: true
       maxo_id:
         name: maxo_id
-        description: MAxO term for the medical action.
+        annotations:
+          about:
+            tag: about
+            value: action
+        description: The medical action, as a term of the Medical Action Ontology.
+          MAxO has terms for kinds of drugs but not for single drugs, these are in
+          `extension_id`.
+        examples:
+        - value: MAXO:0001175
+          description: liver transplantation
+        - value: MAXO:0000208
+          description: sodium channel inhibitor therapy
         range: MaxoId
         required: true
       maxo_name:
         name: maxo_name
-        description: Label of the MAxO term.
+        annotations:
+          about:
+            tag: about
+            value: action
+        description: The label of the MAxO term in `maxo_id`.
+        examples:
+        - value: liver transplantation
         range: Label
         required: true
       hpo_id:
         name: hpo_id
-        description: HPO term for the phenotypic feature.
+        annotations:
+          about:
+            tag: about
+            value: phenotype
+        description: The phenotypic feature that the action is aimed at, as an HPO
+          term. The root term Phenotypic abnormality (HP:0000118) means that the action
+          is for the disease as a whole and not for a single feature.
+        comments:
+        - Some released rows have the Mondo identifier of the disease here instead
+          of HP:0000118. The schema reports them.
+        - The file has no label for this term.
+        examples:
+        - value: HP:0000819
+          description: Diabetes mellitus
+        - value: HP:0000118
+          description: The disease as a whole
         range: HpoId
         required: true
       relation:
         name: relation
-        description: How the medical action relates to the phenotypic feature.
+        annotations:
+          about:
+            tag: about
+            value: action
+        description: What the medical action does for the phenotypic feature in persons
+          with the disease.
+        comments:
+        - Some released rows have `unknown` or `no_observed_benefit`, which are not
+          defined in the MAxOA documentation. The schema reports them.
+        examples:
+        - value: treats
+          description: Dietary intervention treats diabetes mellitus in Bardet-Biedl
+            syndrome 1
+        - value: contraindicated
+          description: Lamotrigine should not be used in Dravet syndrome
+        see_also:
+        - https://monarch-initiative.github.io/maxo-annotations/relations.html
         range: MaxoaRelationEnum
         required: true
       evidence:
         name: evidence
-        description: Kind of evidence for the annotation.
+        annotations:
+          about:
+            tag: about
+            value: provenance
+        description: What kind of source the annotation is based on, a published study
+          (`PCS`) or a statement in a review (`TAS`).
+        examples:
+        - value: PCS
+          description: From a published clinical study
         range: MaxoaEvidenceEnum
         required: true
       extension_id:
         name: extension_id
-        description: ChEBI term that specialises the medical action, e.g. the drug.
+        annotations:
+          about:
+            tag: about
+            value: action
+        description: The substance that makes the medical action specific, as a ChEBI
+          term. Mostly used for the drug, because MAxO only has terms for kinds of
+          drugs. Empty if the MAxO term says it all.
+        examples:
+        - value: CHEBI:6367
+          description: lamotrigine, with the action sodium channel inhibitor therapy
         range: ChebiId
       extension_name:
         name: extension_name
-        description: Label of the extension term.
+        annotations:
+          about:
+            tag: about
+            value: action
+        description: The label of the ChEBI term in `extension_id`.
+        examples:
+        - value: lamotrigine
       comment:
         name: comment
-        description: Free text comment.
+        annotations:
+          about:
+            tag: about
+            value: detail
+        description: Free text of the curator, such as the route of a drug or the
+          exact procedure. Do not parse it.
+        examples:
+        - value: reconstruction by a neurosurgeon
       other:
         name: other
-        description: Additional notes.
+        annotations:
+          about:
+            tag: about
+            value: detail
+        description: Additional notes. So far it is empty in all released rows.
       author:
         name: author
-        description: ORCID of the curator.
+        annotations:
+          about:
+            tag: about
+            value: provenance
+        description: The curator who made the annotation, as an ORCID.
+        examples:
+        - value: ORCID:0000-0002-0736-9199
         range: OrcidCurie
         required: true
       last_updated:
         name: last_updated
-        description: Date of the last change.
+        annotations:
+          about:
+            tag: about
+            value: provenance
+        description: The date of the last change to the annotation. Empty in rows
+          without a recorded change.
+        examples:
+        - value: '2023-07-12'
         range: IsoDate
       created:
         name: created
-        description: Date the annotation was created.
+        annotations:
+          about:
+            tag: about
+            value: provenance
+        description: The date the annotation was made.
+        comments:
+        - Some released rows have dates like `7/20/24` (month, day, year). The schema
+          reports them.
+        examples:
+        - value: '2024-07-22'
         range: IsoDate
         required: true
     class_uri: p2gx:TreatmentAnnotation
   DiagnosticAnnotation:
     name: DiagnosticAnnotation
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/DiagnosticAnnotation
-    description: A medical action through which a phenotypic feature can be observed.
+    annotations:
+      file_name:
+        tag: file_name
+        value: maxo_diagnostic_annotations.tsv
+      command:
+        tag: command
+        value: maxoa
+      file_type:
+        tag: file_type
+        value: diagnostic
+      header_class:
+        tag: header_class
+        value: DiagnosticFileHeader
+      download:
+        tag: download
+        value: https://raw.githubusercontent.com/monarch-initiative/maxo-annotations/main/data/poet/maxo_diagnostic_annotations.tsv
+    description: For each HPO term, the medical actions that can show whether a person
+      has the feature. For example, rib fusion can be seen on a chest radiograph.
+      The rows do not depend on a disease, the same action works for every disease
+      with the feature.
+    title: How to observe a phenotype
+    comments:
+    - A term has one row per action, and separate rows for before and after birth.
+    - The file is not in the MAxO releases. The download is the current version in
+      the maxo-annotations repository.
+    examples:
+    - description: An abnormal body height can be seen before birth by fetal ultrasonography.
+      object:
+        hpo_id: HP:0000002
+        hpo_label: Abnormality of body height
+        predicate_id: is_prenatally_observable_through
+        maxo_id: MAXO:0000520
+        maxo_label: fetal ultrasonography
+        creator_id: ORCID:0000-0003-1502-5000
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_diagnostic
+    see_also:
+    - https://monarch-initiative.github.io/maxo-annotations/format_diagnostic.html
+    - https://monarch-initiative.github.io/maxo-annotations/guidelines.html
     slots:
     - diagnosticAnnotation__hpo_id
     - diagnosticAnnotation__hpo_label
@@ -1520,32 +2841,81 @@ classes:
     attributes:
       hpo_id:
         name: hpo_id
-        description: HPO term for the phenotypic feature.
+        annotations:
+          about:
+            tag: about
+            value: phenotype
+        description: The phenotypic feature to look for, as an HPO term.
+        examples:
+        - value: HP:0000902
+          description: Rib fusion
         range: HpoId
         required: true
       hpo_label:
         name: hpo_label
-        description: Label of the HPO term.
+        annotations:
+          about:
+            tag: about
+            value: phenotype
+        description: The label of the HPO term in `hpo_id`. The HPOA files call this
+          column `hpo_name`.
+        examples:
+        - value: Rib fusion
         range: Label
         required: true
       predicate_id:
         name: predicate_id
-        description: How the feature is observable through the medical action.
+        annotations:
+          about:
+            tag: about
+            value: action
+        description: Whether the action shows the feature after birth or before birth.
+        examples:
+        - value: is_observable_through
+          description: Rib fusion on a chest radiograph
+        - value: is_prenatally_observable_through
+          description: Rib fusion by fetal ultrasonography
         range: DiagnosticPredicateEnum
         required: true
       maxo_id:
         name: maxo_id
-        description: MAxO term for the medical action.
+        annotations:
+          about:
+            tag: about
+            value: action
+        description: The medical action that can show the feature, as a term of the
+          Medical Action Ontology. It can be a procedure or an examination by a specialist.
+        examples:
+        - value: MAXO:0000487
+          description: clinical assessment
+        - value: MAXO:0000520
+          description: fetal ultrasonography
         range: MaxoId
         required: true
       maxo_label:
         name: maxo_label
-        description: Label of the MAxO term.
+        annotations:
+          about:
+            tag: about
+            value: action
+        description: The label of the MAxO term in `maxo_id`. The treatment file calls
+          this column `maxo_name`.
+        examples:
+        - value: fetal ultrasonography
         range: Label
         required: true
       creator_id:
         name: creator_id
-        description: ORCID of the curator.
+        annotations:
+          about:
+            tag: about
+            value: provenance
+        description: The curator who made the annotation, as an ORCID.
+        comments:
+        - Some rows have the ORCID without the prefix `ORCID:`. The schema reports
+          them.
+        examples:
+        - value: ORCID:0000-0003-1502-5000
         range: OrcidCurie
         required: true
     class_uri: p2gx:DiagnosticAnnotation
@@ -1553,6 +2923,7 @@ classes:
     name: DiagnosticFileHeader
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/DiagnosticFileHeader
     description: 'The "#key: value" lines at the top of the file.'
+    title: Lines at the top of maxo_diagnostic_annotations.tsv
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_diagnostic
     slots:
     - diagnosticFileHeader__description
@@ -1560,17 +2931,29 @@ classes:
     attributes:
       description:
         name: description
+        annotations:
+          about:
+            tag: about
+            value: provenance
         description: What the file contains.
+        examples:
+        - value: 'MAxO/HPO curation file: diagnostic observability of HPO terms'
         range: Label
         required: true
       version:
         name: version
+        annotations:
+          about:
+            tag: about
+            value: provenance
         description: Date of the file.
+        examples:
+        - value: '2025-05-31'
         range: IsoDate
         required: true
     class_uri: p2gx:DiagnosticFileHeader
 metamodel_version: 1.12.0
 source_file: p2gx_schemas.yaml
-source_file_date: '2026-12-30T21:36:24'
+source_file_date: '2026-12-30T22:15:18'
 source_file_size: 688
 

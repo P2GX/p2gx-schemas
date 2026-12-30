@@ -9,363 +9,203 @@
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/validate/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/AnnotationReference/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/classes/DiagnosticAnnotation/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/AnnotationSexEnum/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/classes/GeneToDiseaseAssociation/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/AspectEnum/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/classes/GeneToPhenotypeAssociation/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/BiocurationEntry/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/classes/PhenotypeAnnotation/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/Boolean/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/classes/PhenotypeToGeneAssociation/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/ChebiId/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/classes/TreatmentAnnotation/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/Curie/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/enums/AnnotationSexEnum/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/Date/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/enums/AspectEnum/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/DateOrDatetime/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/enums/DiagnosticPredicateEnum/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/Datetime/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/enums/GeneDiseaseAssociationTypeEnum/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/Decimal/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/enums/HpoaEvidenceEnum/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/DiagnosticAnnotation/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/enums/MaxoaEvidenceEnum/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/DiagnosticFileHeader/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/enums/MaxoaRelationEnum/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/DiagnosticPredicateEnum/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/enums/QualifierEnum/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/Double/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/AnnotationReference/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/Float/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/BiocurationEntry/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/GeneDiseaseAssociationTypeEnum/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/Boolean/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/GeneSymbol/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/ChebiId/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/GeneToDiseaseAssociation/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/Curie/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/GeneToPhenotypeAssociation/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/Date/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/GeneToPhenotypeFrequency/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/DateOrDatetime/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/HpoId/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/Datetime/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/HpoaEvidenceEnum/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/Decimal/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/Integer/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/Double/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/IsoDate/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/Float/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/Jsonpath/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/GeneSymbol/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/Jsonpointer/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/GeneToPhenotypeFrequency/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/Label/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/HpoId/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/MaxoId/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/Integer/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/MaxoaEvidenceEnum/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/IsoDate/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/MaxoaRelationEnum/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/Jsonpath/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/MaxoaSource/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/Jsonpointer/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/MondoId/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/Label/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/NcbiGeneCurie/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/MaxoId/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/NcbiGeneNumber/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/MaxoaSource/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/Ncname/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/MondoId/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/Nodeidentifier/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/NcbiGeneCurie/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/Objectidentifier/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/NcbiGeneNumber/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/OrcidCurie/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/Ncname/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/PhenotypeAnnotation/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/Nodeidentifier/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/PhenotypeFileHeader/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/Objectidentifier/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/PhenotypeFrequency/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/OrcidCurie/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/PhenotypeToGeneAssociation/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/PhenotypeFrequency/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/QualifierEnum/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/RareDiseaseId/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/RareDiseaseId/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/Sparqlpath/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/Sparqlpath/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/String/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/String/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/Time/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/Time/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/Uri/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
     <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/TreatmentAnnotation/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/Uri/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/Uriorcurie/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/aspect/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/association_type/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/author/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/biocuration/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/comment/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/created/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/creator_id/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/database_id/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/description/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/disease_id/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/disease_name/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/evidence/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/extension_id/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/extension_name/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/frequency/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/gene_symbol/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/hpo_id/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/hpo_label/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/hpo_name/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/hpo_version/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/last_updated/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/maxo_id/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/maxo_label/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/maxo_name/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/modifier/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/ncbi_gene_id/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/onset/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/other/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/p2gx_schemas/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/predicate_id/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/qualifier/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/reference/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/relation/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/sex/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/source/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/source_id/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/tracker/</loc>
-         <lastmod>2026-12-30</lastmod>
-    </url>
-    <url>
-         <loc>https://P2GX.github.io/p2gx-schemas/elements/version/</loc>
+         <loc>https://P2GX.github.io/p2gx-schemas/elements/types/Uriorcurie/</loc>
          <lastmod>2026-12-30</lastmod>
     </url>
 </urlset>
