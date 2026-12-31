@@ -72,6 +72,15 @@ types:
     base: str
     uri: xsd:string
     pattern: ^(-|HP:004028[0-5]|\d+/[1-9]\d*|\d+(\.\d+)?%)$
+  MaxoaTarget:
+    name: MaxoaTarget
+    definition_uri: https://w3id.org/P2GX/p2gx-schemas/MaxoaTarget
+    description: Identifier of an HPO term, or of a disease in Mondo.
+    from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_treatment
+    typeof: string
+    base: str
+    uri: xsd:string
+    pattern: ^(HP|MONDO):\d{7}$
   MaxoaSource:
     name: MaxoaSource
     definition_uri: https://w3id.org/P2GX/p2gx-schemas/MaxoaSource
@@ -1418,24 +1427,27 @@ slots:
         tag: about
         value: phenotype
     description: The phenotypic feature that the action is aimed at, as an HPO term.
-      The root term Phenotypic abnormality (HP:0000118) means that the action is for
-      the disease as a whole and not for a single feature.
+      If the action is for the disease as a whole and not for a single feature, this
+      is the Mondo identifier in `disease_id`.
     comments:
-    - Some released rows have the Mondo identifier of the disease here instead of
-      HP:0000118. The schema reports them.
+    - In releases up to v2026-12-30, some rows for the disease as a whole have the
+      root term Phenotypic abnormality (HP:0000118) instead. The schema does not report
+      them.
     - The file has no label for this term.
     examples:
     - value: HP:0000819
       description: Diabetes mellitus
-    - value: HP:0000118
-      description: The disease as a whole
+    - value: MONDO:0010200
+      description: Wilson disease as a whole, in a row with the same `disease_id`
     from_schema: https://w3id.org/P2GX/p2gx-schemas/maxoa_treatment
+    see_also:
+    - https://github.com/monarch-initiative/maxo-annotations/issues/92
     slot_uri: p2gx:hpo_id
     alias: hpo_id
     owner: TreatmentAnnotation
     domain_of:
     - TreatmentAnnotation
-    range: HpoId
+    range: MaxoaTarget
     required: true
   treatmentAnnotation__relation:
     name: treatmentAnnotation__relation
@@ -2549,8 +2561,7 @@ classes:
     - Diseases are Mondo identifiers, the HPOA files use OMIM, Orphanet and DECIPHER.
       You need the Mondo mappings to join them.
     - The released file has rows that do not follow this schema, for example dates
-      like `7/20/24` and Mondo identifiers in `hpo_id`. Run the validator to list
-      them.
+      like `7/20/24` and `unknown` in `relation`. Run the validator to list them.
     examples:
     - description: Sodium channel inhibitors, here lamotrigine, are contraindicated
         for myoclonic seizures in Dravet syndrome.
@@ -2667,18 +2678,21 @@ classes:
             tag: about
             value: phenotype
         description: The phenotypic feature that the action is aimed at, as an HPO
-          term. The root term Phenotypic abnormality (HP:0000118) means that the action
-          is for the disease as a whole and not for a single feature.
+          term. If the action is for the disease as a whole and not for a single feature,
+          this is the Mondo identifier in `disease_id`.
         comments:
-        - Some released rows have the Mondo identifier of the disease here instead
-          of HP:0000118. The schema reports them.
+        - In releases up to v2026-12-30, some rows for the disease as a whole have
+          the root term Phenotypic abnormality (HP:0000118) instead. The schema does
+          not report them.
         - The file has no label for this term.
         examples:
         - value: HP:0000819
           description: Diabetes mellitus
-        - value: HP:0000118
-          description: The disease as a whole
-        range: HpoId
+        - value: MONDO:0010200
+          description: Wilson disease as a whole, in a row with the same `disease_id`
+        see_also:
+        - https://github.com/monarch-initiative/maxo-annotations/issues/92
+        range: MaxoaTarget
         required: true
       relation:
         name: relation
@@ -2954,6 +2968,6 @@ classes:
     class_uri: p2gx:DiagnosticFileHeader
 metamodel_version: 1.12.0
 source_file: p2gx_schemas.yaml
-source_file_date: '2026-12-30T22:15:18'
+source_file_date: '2026-12-31T13:37:08'
 source_file_size: 688
 

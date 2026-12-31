@@ -1225,7 +1225,7 @@
 <p>Diseases are Mondo identifiers, the HPOA files use OMIM, Orphanet and DECIPHER. You need the Mondo mappings to join them.</p>
 </li>
 <li>
-<p>The released file has rows that do not follow this schema, for example dates like <code>7/20/24</code> and Mondo identifiers in <code>hpo_id</code>. Run the validator to list them.</p>
+<p>The released file has rows that do not follow this schema, for example dates like <code>7/20/24</code> and <code>unknown</code> in <code>relation</code>. Run the validator to list them.</p>
 </li>
 </ul>
 </div>
@@ -1387,7 +1387,7 @@
 <li class="p2-kind">Phenotype</li>
 <li>Required</li>
 </ul>
-<p>The phenotypic feature that the action is aimed at, as an HPO term. The root term Phenotypic abnormality (HP:0000118) means that the action is for the disease as a whole and not for a single feature.</p>
+<p>The phenotypic feature that the action is aimed at, as an HPO term. If the action is for the disease as a whole and not for a single feature, this is the Mondo identifier in <code>disease_id</code>.</p>
 <table>
 <thead>
 <tr>
@@ -1401,15 +1401,15 @@
 <td>Diabetes mellitus</td>
 </tr>
 <tr>
-<td><code>HP:0000118</code></td>
-<td>The disease as a whole</td>
+<td><code>MONDO:0010200</code></td>
+<td>Wilson disease as a whole, in a row with the same <code>disease_id</code></td>
 </tr>
 </tbody>
 </table>
 <div class="p2-notes">
 <ul>
 <li>
-<p>Some released rows have the Mondo identifier of the disease here instead of HP:0000118. The schema reports them.</p>
+<p>In releases up to v2026-12-30, some rows for the disease as a whole have the root term Phenotypic abnormality (HP:0000118) instead. The schema does not report them.</p>
 </li>
 <li>
 <p>The file has no label for this term.</p>
@@ -1417,10 +1417,13 @@
 </ul>
 </div>
 <details class="p2-format">
-<summary>Format</summary>
-<p><a href="../../types/HpoId/">HpoId</a>: Identifier of a term in the Human Phenotype Ontology, e.g. HP:0001166.</p>
-<div class="highlight"><pre><span></span><code>^HP:\d{7}$
+<summary>Format and links</summary>
+<p><a href="../../types/MaxoaTarget/">MaxoaTarget</a>: Identifier of an HPO term, or of a disease in Mondo.</p>
+<div class="highlight"><pre><span></span><code>^(HP|MONDO):\d{7}$
 </code></pre></div>
+<ul>
+<li><a href="https://github.com/monarch-initiative/maxo-annotations/issues/92">https://github.com/monarch-initiative/maxo-annotations/issues/92</a></li>
+</ul>
 </details>
 </section>
 <section class="p2-column p2-action" data-number="7">
