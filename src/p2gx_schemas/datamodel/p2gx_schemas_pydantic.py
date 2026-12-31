@@ -728,11 +728,13 @@ class TreatmentAnnotation(ConfiguredBaseModel):
                       'differs between rows.'],
          'domain_of': ['PhenotypeAnnotation', 'TreatmentAnnotation'],
          'examples': [{'value': 'Wilson disease'}]} })
-    source_id: str = Field(default=..., description="""The publication the annotation was taken from, as a PubMed identifier or the address of a chapter in NCBI Bookshelf, such as a GeneReviews entry.""", json_schema_extra = { "linkml_meta": {'annotations': {'about': {'tag': 'about', 'value': 'provenance'}},
+    source_id: str = Field(default=..., description="""The publication the annotation was taken from, as a PubMed identifier, the address of a chapter in NCBI Bookshelf, such as a GeneReviews entry, or an OMIM entry.""", json_schema_extra = { "linkml_meta": {'annotations': {'about': {'tag': 'about', 'value': 'provenance'}},
          'domain_of': ['TreatmentAnnotation'],
          'examples': [{'description': 'An article', 'value': 'PMID:31113589'},
                       {'description': 'A chapter in NCBI Bookshelf',
-                       'value': 'https://www.ncbi.nlm.nih.gov/books/NBK1345/'}]} })
+                       'value': 'https://www.ncbi.nlm.nih.gov/books/NBK1345/'},
+                      {'description': 'A statement in the summary of an OMIM entry',
+                       'value': 'OMIM:175100'}]} })
     maxo_id: str = Field(default=..., description="""The medical action, as a term of the Medical Action Ontology. MAxO has terms for kinds of drugs but not for single drugs, these are in `extension_id`.""", json_schema_extra = { "linkml_meta": {'annotations': {'about': {'tag': 'about', 'value': 'action'}},
          'domain_of': ['TreatmentAnnotation', 'DiagnosticAnnotation'],
          'examples': [{'description': 'liver transplantation', 'value': 'MAXO:0001175'},

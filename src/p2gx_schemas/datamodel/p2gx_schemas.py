@@ -110,7 +110,7 @@ class MaxoaTarget(String):
 
 
 class MaxoaSource(String):
-    """ PubMed identifier or address of an NCBI Bookshelf entry. """
+    """ PubMed identifier, address of an NCBI Bookshelf entry, or OMIM entry. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "MaxoaSource"

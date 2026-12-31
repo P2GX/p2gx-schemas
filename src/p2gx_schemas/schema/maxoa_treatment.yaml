@@ -94,8 +94,9 @@ classes:
           - value: Wilson disease
       source_id:
         description: >-
-          The publication the annotation was taken from, as a PubMed identifier or
-          the address of a chapter in NCBI Bookshelf, such as a GeneReviews entry.
+          The publication the annotation was taken from, as a PubMed identifier, the
+          address of a chapter in NCBI Bookshelf, such as a GeneReviews entry, or an
+          OMIM entry.
         range: MaxoaSource
         required: true
         annotations:
@@ -105,6 +106,8 @@ classes:
             description: An article
           - value: https://www.ncbi.nlm.nih.gov/books/NBK1345/
             description: A chapter in NCBI Bookshelf
+          - value: OMIM:175100
+            description: A statement in the summary of an OMIM entry
       maxo_id:
         description: >-
           The medical action, as a term of the Medical Action Ontology. MAxO has
@@ -245,8 +248,8 @@ types:
     pattern: "^(HP|MONDO):\\d{7}$"
   MaxoaSource:
     typeof: string
-    description: PubMed identifier or address of an NCBI Bookshelf entry.
-    pattern: "^(PMID:\\d+|https://www\\.ncbi\\.nlm\\.nih\\.gov/books/NBK\\d+/?)$"
+    description: PubMed identifier, address of an NCBI Bookshelf entry, or OMIM entry.
+    pattern: "^(PMID:\\d+|OMIM:\\d{6}|https://www\\.ncbi\\.nlm\\.nih\\.gov/books/NBK\\d+/?)$"
 
 enums:
   MaxoaRelationEnum:

@@ -24,7 +24,6 @@ These invalid examples are also released rows, the others are released rows edit
 - `PhenotypeAnnotation-reference-pmid-with-letter`
 - `PhenotypeAnnotation-reference-omim-five-digits`
 - `PhenotypeAnnotation-reference-omim-eight-digits`
-- `TreatmentAnnotation-source_id-omim`
 - `TreatmentAnnotation-relation-unknown`
 - `TreatmentAnnotation-author-email`
 - `TreatmentAnnotation-created-us-date`
