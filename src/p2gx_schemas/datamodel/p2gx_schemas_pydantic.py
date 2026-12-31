@@ -691,8 +691,8 @@ class TreatmentAnnotation(ConfiguredBaseModel):
                       'Orphanet and DECIPHER. You need the Mondo mappings to join '
                       'them.',
                       'The released file has rows that do not follow this schema, for '
-                      'example dates like `7/20/24` and `unknown` in `relation`. Run '
-                      'the validator to list them.'],
+                      'example dates like `7/20/24` and Mondo identifiers in `hpo_id`. '
+                      'Run the validator to list them.'],
          'examples': [{'description': 'Sodium channel inhibitors, here lamotrigine, '
                                       'are contraindicated for myoclonic seizures in '
                                       'Dravet syndrome.',
@@ -743,10 +743,10 @@ class TreatmentAnnotation(ConfiguredBaseModel):
     maxo_name: str = Field(default=..., description="""The label of the MAxO term in `maxo_id`.""", json_schema_extra = { "linkml_meta": {'annotations': {'about': {'tag': 'about', 'value': 'action'}},
          'domain_of': ['TreatmentAnnotation'],
          'examples': [{'value': 'liver transplantation'}]} })
-    hpo_id: str = Field(default=..., description="""The phenotypic feature that the action is aimed at, as an HPO term. If the action is for the disease as a whole and not for a single feature, this is the Mondo identifier in `disease_id`.""", json_schema_extra = { "linkml_meta": {'annotations': {'about': {'tag': 'about', 'value': 'phenotype'}},
-         'comments': ['In releases up to v2026-12-30, some rows for the disease as a '
-                      'whole have the root term Phenotypic abnormality (HP:0000118) '
-                      'instead. The schema does not report them.',
+    hpo_id: str = Field(default=..., description="""The phenotypic feature that the action is aimed at, as an HPO term. The root term Phenotypic abnormality (HP:0000118) means that the action is for the disease as a whole and not for a single feature.""", json_schema_extra = { "linkml_meta": {'annotations': {'about': {'tag': 'about', 'value': 'phenotype'}},
+         'comments': ['In releases up to v2026-12-30, some rows have the Mondo '
+                      'identifier of the disease here instead of HP:0000118. The '
+                      'schema reports them.',
                       'The file has no label for this term.'],
          'domain_of': ['PhenotypeAnnotation',
                        'GeneToPhenotypeAssociation',
@@ -754,9 +754,7 @@ class TreatmentAnnotation(ConfiguredBaseModel):
                        'TreatmentAnnotation',
                        'DiagnosticAnnotation'],
          'examples': [{'description': 'Diabetes mellitus', 'value': 'HP:0000819'},
-                      {'description': 'Wilson disease as a whole, in a row with the '
-                                      'same `disease_id`',
-                       'value': 'MONDO:0010200'}],
+                      {'description': 'The disease as a whole', 'value': 'HP:0000118'}],
          'see_also': ['https://github.com/monarch-initiative/maxo-annotations/issues/92']} })
     relation: MaxoaRelationEnum = Field(default=..., description="""What the medical action does for the phenotypic feature in persons with the disease.""", json_schema_extra = { "linkml_meta": {'annotations': {'about': {'tag': 'about', 'value': 'action'}},
          'comments': ['Some released rows have `unknown` or `no_observed_benefit`, '
