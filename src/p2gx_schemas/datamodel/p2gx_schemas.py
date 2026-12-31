@@ -101,16 +101,8 @@ class GeneToPhenotypeFrequency(String):
     type_model_uri = P2GX.GeneToPhenotypeFrequency
 
 
-class MaxoaTarget(String):
-    """ Identifier of an HPO term, or of a disease in Mondo. """
-    type_class_uri = XSD["string"]
-    type_class_curie = "xsd:string"
-    type_name = "MaxoaTarget"
-    type_model_uri = P2GX.MaxoaTarget
-
-
 class MaxoaSource(String):
-    """ PubMed identifier or address of an NCBI Bookshelf entry. """
+    """ PubMed identifier, address of an NCBI Bookshelf entry, or OMIM entry. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "MaxoaSource"
@@ -506,7 +498,7 @@ class TreatmentAnnotation(YAMLRoot):
     source_id: Union[str, MaxoaSource] = None
     maxo_id: Union[str, MaxoId] = None
     maxo_name: Union[str, Label] = None
-    hpo_id: Union[str, MaxoaTarget] = None
+    hpo_id: Union[str, HpoId] = None
     relation: Union[str, "MaxoaRelationEnum"] = None
     evidence: Union[str, "MaxoaEvidenceEnum"] = None
     author: Union[str, OrcidCurie] = None
@@ -545,8 +537,8 @@ class TreatmentAnnotation(YAMLRoot):
 
         if self._is_empty(self.hpo_id):
             self.MissingRequiredField("hpo_id")
-        if not isinstance(self.hpo_id, MaxoaTarget):
-            self.hpo_id = MaxoaTarget(self.hpo_id)
+        if not isinstance(self.hpo_id, HpoId):
+            self.hpo_id = HpoId(self.hpo_id)
 
         if self._is_empty(self.relation):
             self.MissingRequiredField("relation")
@@ -949,7 +941,7 @@ slots.treatmentAnnotation__maxo_name = Slot(uri=P2GX.maxo_name, name="treatmentA
                    model_uri=P2GX.treatmentAnnotation__maxo_name, domain=None, range=Union[str, Label])
 
 slots.treatmentAnnotation__hpo_id = Slot(uri=P2GX.hpo_id, name="treatmentAnnotation__hpo_id", curie=P2GX.curie('hpo_id'),
-                   model_uri=P2GX.treatmentAnnotation__hpo_id, domain=None, range=Union[str, MaxoaTarget])
+                   model_uri=P2GX.treatmentAnnotation__hpo_id, domain=None, range=Union[str, HpoId])
 
 slots.treatmentAnnotation__relation = Slot(uri=P2GX.relation, name="treatmentAnnotation__relation", curie=P2GX.curie('relation'),
                    model_uri=P2GX.treatmentAnnotation__relation, domain=None, range=Union[str, "MaxoaRelationEnum"])
