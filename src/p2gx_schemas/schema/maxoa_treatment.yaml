@@ -43,8 +43,7 @@ classes:
         DECIPHER. You need the Mondo mappings to join them.
       - >-
         The released file has rows that do not follow this schema, for example dates
-        like `7/20/24` and Mondo identifiers in `hpo_id`. Run the validator to list
-        them.
+        like `7/20/24` and `unknown` in `relation`. Run the validator to list them.
     see_also:
       - https://monarch-initiative.github.io/maxo-annotations/guidelines.html
       - https://monarch-initiative.github.io/maxo-annotations/structure.html
@@ -130,23 +129,26 @@ classes:
           - value: liver transplantation
       hpo_id:
         description: >-
-          The phenotypic feature that the action is aimed at, as an HPO term. The
-          root term Phenotypic abnormality (HP:0000118) means that the action is for
-          the disease as a whole and not for a single feature.
-        range: HpoId
+          The phenotypic feature that the action is aimed at, as an HPO term. If the
+          action is for the disease as a whole and not for a single feature, this is
+          the Mondo identifier in `disease_id`.
+        range: MaxoaTarget
         required: true
         annotations:
           about: phenotype
         comments:
           - >-
-            Some released rows have the Mondo identifier of the disease here instead
-            of HP:0000118. The schema reports them.
+            In releases up to v2026-12-30, some rows for the disease as a whole have
+            the root term Phenotypic abnormality (HP:0000118) instead. The schema does
+            not report them.
           - The file has no label for this term.
+        see_also:
+          - https://github.com/monarch-initiative/maxo-annotations/issues/92
         examples:
           - value: HP:0000819
             description: Diabetes mellitus
-          - value: HP:0000118
-            description: The disease as a whole
+          - value: MONDO:0010200
+            description: Wilson disease as a whole, in a row with the same `disease_id`
       relation:
         description: >-
           What the medical action does for the phenotypic feature in persons with
@@ -237,6 +239,10 @@ classes:
           - value: "2024-07-22"
 
 types:
+  MaxoaTarget:
+    typeof: string
+    description: Identifier of an HPO term, or of a disease in Mondo.
+    pattern: "^(HP|MONDO):\\d{7}$"
   MaxoaSource:
     typeof: string
     description: PubMed identifier or address of an NCBI Bookshelf entry.
